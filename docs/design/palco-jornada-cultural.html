@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#051321" />
+  <title>CULTURALI — Palco & Fomento | Jornada Cultural</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['-apple-system','BlinkMacSystemFont','SF Pro Display','Segoe UI','sans-serif'] },
+          borderRadius: { 'card':'20px','modal':'24px','btn':'13px','pill':'999px','nav':'28px','input':'12px' },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{
+      --navy:#0E1B2B; --gold:#C9A65B; --ivory:#F7F3E9;
+      --bg:#051321; --bg-elevated:#091E32;
+      --glass:rgba(16,36,56,0.77); --glass-light:rgba(255,255,255,0.76);
+      --text:#F4F8FB; --text-2:#9AADC0;
+      --cyan:#33D8EE; --violet:#B792FF; --green:#38DEB2; --red:#FF778F;
+      --border:rgba(170,217,244,0.14); --border-light:rgba(22,45,67,0.13);
+    }
+    html,body{height:100%}
+    body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:var(--bg);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased}
+    .mesh{position:fixed;inset:0;z-index:0;background:
+      radial-gradient(ellipse at 65% 3%, rgba(0,115,185,.30), transparent 39%),
+      radial-gradient(ellipse at 90% 48%, rgba(90,28,127,.20), transparent 36%),
+      radial-gradient(ellipse at 35% 85%, rgba(2,89,105,.17), transparent 45%),
+      linear-gradient(180deg,#051321,#091E32)}
+    .glass{background:var(--glass);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--border);border-radius:20px;box-shadow:inset 0 1px rgba(255,255,255,.065),0 10px 35px rgba(0,0,0,.075)}
+    .light .glass{background:var(--glass-light);border:1px solid var(--border-light)}
+    .glass-strong{background:rgba(16,36,56,.88);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);border:1px solid var(--border);border-radius:20px}
+    .pill{background:rgba(16,36,56,.82);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);border:1px solid var(--border);border-radius:999px;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+    .tap{transition:transform 150ms cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-select:none}
+    .tap:active{transform:scale(.95)}
+    .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+    .pt-safe{padding-top:env(safe-area-inset-top)}.pb-safe{padding-bottom:env(safe-area-inset-bottom)}
+    svg.lucide{stroke-width:1.75}
+    .sheet{transition:transform 320ms cubic-bezier(.2,.8,.2,1)}.sheet.closed{transform:translateY(100%)}
+    @media(min-width:1024px){.mobile-only{display:none!important}}
+    @media(max-width:1023px){.desktop-only{display:none!important}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+    .stage-line{position:absolute;left:50%;top:44px;width:calc(100% - 80px);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold),var(--cyan),var(--violet),var(--green));opacity:.35}
+  </style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="relative z-10 h-full flex overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="desktop-only w-64 flex-shrink-0 glass-strong m-3 mr-0 flex flex-col p-4 gap-2">
+    <div class="flex items-center gap-3 px-2 py-2">
+      <div class="w-9 h-9 rounded-btn flex items-center justify-center" style="background:linear-gradient(135deg,#C9A65B,#33D8EE)">
+        <i data-lucide="sparkles" class="w-5 h-5 text-black"></i>
+      </div>
+      <div><div class="font-bold text-sm tracking-tight">CULTURALI</div><div class="text-[10px] text-[#9AADC0] uppercase tracking-widest">Palco & Fomento</div></div>
+    </div>
+    <nav class="flex flex-col gap-1 mt-4">
+      <a class="tap flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm font-medium" style="background:rgba(201,166,91,.15);color:#C9A65B"><i data-lucide="route" class="w-4 h-4"></i> Jornada Cultural</a>
+      <a class="tap flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm text-[#9AADC0]"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard</a>
+      <a class="tap flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm text-[#9AADC0]"><i data-lucide="calendar-days" class="w-4 h-4"></i> Agenda & Shows</a>
+      <a class="tap flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm text-[#9AADC0]"><i data-lucide="radar" class="w-4 h-4"></i> Radar de Editais</a>
+      <a class="tap flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm text-[#9AADC0]"><i data-lucide="kanban" class="w-4 h-4"></i> Inscrições</a>
+      <a class="tap flex items-center gap-3 px-3 py-2.5 rounded-btn text-sm text-[#9AADC0]"><i data-lucide="briefcase" class="w-4 h-4"></i> Portfólio</a>
+    </nav>
+    <div class="mt-auto space-y-2">
+      <div class="glass rounded-card p-3 flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:rgba(51,216,238,.2)"><i data-lucide="bot" class="w-4 h-4" style="color:#33D8EE"></i></div>
+        <div class="flex-1 min-w-0"><div class="text-xs font-semibold">Chiquitinho</div><div class="text-[10px] text-[#9AADC0]">Agente cultural IA</div></div>
+        <span class="w-2 h-2 rounded-full" style="background:#38DEB2"></span>
+      </div>
+      <div class="text-[10px] text-[#9AADC0] text-center">Hermes Intelligence OS</div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0 m-3 ml-0">
+    <!-- Topbar -->
+    <header class="glass-strong px-5 py-3 flex items-center justify-between rounded-card mb-3">
+      <div class="flex items-center gap-3"><span class="text-xs font-semibold tracking-widest uppercase text-[#9AADC0]">CULTURALI</span><span class="text-[#9AADC0]">/</span><span class="text-sm font-semibold">Palco & Fomento</span></div>
+      <div class="flex items-center gap-3">
+        <button class="tap w-9 h-9 rounded-full glass flex items-center justify-center" aria-label="Tema"><i data-lucide="moon" class="w-4 h-4"></i></button>
+        <button class="tap w-9 h-9 rounded-full glass flex items-center justify-center relative" aria-label="Notificações"><i data-lucide="bell" class="w-4 h-4"></i><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style="background:#FF778F"></span></button>
+        <div class="flex items-center gap-2 glass rounded-full pl-1 pr-3 py-1"><div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold" style="background:linear-gradient(135deg,#C9A65B,#B792FF)">J</div><div class="hidden sm:block"><div class="text-xs font-semibold leading-tight">João</div><div class="text-[10px] text-[#9AADC0] leading-tight">Agente Cultural</div></div></div>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto no-scrollbar px-1 pb-28">
+      <!-- Demo badge -->
+      <div class="glass rounded-card px-4 py-3 mb-4 flex items-center gap-3">
+        <i data-lucide="info" class="w-5 h-5" style="color:#33D8EE"></i>
+        <p class="text-xs text-[#9AADC0]"><strong class="text-white">Layout aprovado — Jornada Cultural.</strong> Protótipo visual, dados demonstrativos.</p>
+      </div>
+
+      <!-- Hero -->
+      <section class="glass rounded-card p-6 mb-5 relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="flex items-center gap-2 mb-2"><span class="text-[10px] font-bold px-2.5 py-1 rounded-pill" style="background:rgba(201,166,91,.18);color:#C9A65B">JORNADA CULTURAL</span><span class="text-[10px] text-[#9AADC0]">Da criação ao impacto</span></div>
+          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">Sua cultura em movimento.</h1>
+          <p class="text-sm text-[#9AADC0] mt-2 max-w-2xl">Acompanhe cada etapa da sua trajetória: da ideia ao projeto, das oportunidades à execução, das evidências ao impacto.</p>
+        </div>
+      </section>
+
+      <!-- Journey stages -->
+      <section class="mb-5">
+        <h2 class="text-xs font-semibold text-[#9AADC0] uppercase tracking-wider mb-4 px-1">Etapas da jornada</h2>
+        <div class="relative grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+          <div class="stage-line hidden lg:block"></div>
+          <div class="glass rounded-card p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-btn flex items-center justify-center" style="background:rgba(201,166,91,.18)"><i data-lucide="lightbulb" class="w-5 h-5" style="color:#C9A65B"></i></div>
+            <div class="text-sm font-semibold">Ideia</div><div class="text-[10px] text-[#9AADC0]">Intenção cultural</div>
+            <div class="mt-auto text-[10px] font-bold" style="color:#38DEB2">Concluído</div>
+          </div>
+          <div class="glass rounded-card p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-btn flex items-center justify-center" style="background:rgba(201,166,91,.18)"><i data-lucide="file-text" class="w-5 h-5" style="color:#C9A65B"></i></div>
+            <div class="text-sm font-semibold">Projeto</div><div class="text-[10px] text-[#9AADC0]">Estrutura e metas</div>
+            <div class="mt-auto text-[10px] font-bold" style="color:#38DEB2">Concluído</div>
+          </div>
+          <div class="glass rounded-card p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-btn flex items-center justify-center" style="background:rgba(183,146,255,.18)"><i data-lucide="target" class="w-5 h-5" style="color:#B792FF"></i></div>
+            <div class="text-sm font-semibold">Oportunidade</div><div class="text-[10px] text-[#9AADC0]">Radar de editais</div>
+            <div class="mt-auto text-[10px] font-bold" style="color:#33D8EE">3 em andamento</div>
+          </div>
+          <div class="glass rounded-card p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-btn flex items-center justify-center" style="background:rgba(51,216,238,.18)"><i data-lucide="calendar-check" class="w-5 h-5" style="color:#33D8EE"></i></div>
+            <div class="text-sm font-semibold">Execução</div><div class="text-[10px] text-[#9AADC0]">Agenda & shows</div>
+            <div class="mt-auto text-[10px] font-bold" style="color:#33D8EE">2 ativos</div>
+          </div>
+          <div class="glass rounded-card p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-btn flex items-center justify-center" style="background:rgba(56,222,178,.18)"><i data-lucide="shield-check" class="w-5 h-5" style="color:#38DEB2"></i></div>
+            <div class="text-sm font-semibold">Evidência</div><div class="text-[10px] text-[#9AADC0]">Comprovação</div>
+            <div class="mt-auto text-[10px] font-bold" style="color:#9AADC0">Pendente</div>
+          </div>
+          <div class="glass rounded-card p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-btn flex items-center justify-center" style="background:rgba(56,222,178,.18)"><i data-lucide="briefcase" class="w-5 h-5" style="color:#38DEB2"></i></div>
+            <div class="text-sm font-semibold">Portfólio</div><div class="text-[10px] text-[#9AADC0]">Trajetória</div>
+            <div class="mt-auto text-[10px] font-bold" style="color:#9AADC0">68% completo</div>
+          </div>
+          <div class="glass rounded-card p-4 flex flex-col gap-2">
+            <div class="w-10 h-10 rounded-btn flex items-center justify-center" style="background:rgba(255,119,143,.18)"><i data-lucide="chart-no-axes-column-increasing" class="w-5 h-5" style="color:#FF778F"></i></div>
+            <div class="text-sm font-semibold">Impacto</div><div class="text-[10px] text-[#9AADC0]">Resultado territorial</div>
+            <div class="mt-auto text-[10px] font-bold" style="color:#9AADC0">A medir</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress + Chiquitinho -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
+        <section class="glass rounded-card p-5 lg:col-span-2">
+          <div class="flex items-center justify-between mb-4"><h2 class="text-sm font-semibold">Progresso da jornada</h2><span class="text-xs font-bold" style="color:#C9A65B">57%</span></div>
+          <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full rounded-full" style="width:57%;background:linear-gradient(90deg,#C9A65B,#33D8EE,#B792FF,#38DEB2)"></div></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+            <div><div class="text-xl font-bold" style="color:#C9A65B">2</div><div class="text-[10px] text-[#9AADC0]">Projetos ativos</div></div>
+            <div><div class="text-xl font-bold" style="color:#B792FF">3</div><div class="text-[10px] text-[#9AADC0]">Inscrições</div></div>
+            <div><div class="text-xl font-bold" style="color:#33D8EE">4</div><div class="text-[10px] text-[#9AADC0]">Eventos</div></div>
+            <div><div class="text-xl font-bold" style="color:#38DEB2">12</div><div class="text-[10px] text-[#9AADC0]">Evidências</div></div>
+          </div>
+        </section>
+
+        <section class="glass rounded-card p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-11 h-11 rounded-btn flex items-center justify-center" style="background:linear-gradient(135deg,rgba(51,216,238,.25),rgba(183,146,255,.25))"><i data-lucide="bot" class="w-6 h-6" style="color:#33D8EE"></i></div>
+            <div><div class="font-bold text-sm">Chiquitinho</div><div class="text-[10px] text-[#9AADC0]">Seu agente cultural inteligente</div></div>
+          </div>
+          <p class="text-xs text-[#9AADC0] mb-3">Próximo passo sugerido: vincule evidências ao evento realizado para fortalecer seu portfólio.</p>
+          <button class="tap w-full py-2.5 rounded-btn text-xs font-semibold" style="background:rgba(201,166,91,.18);color:#C9A65B">Pedir orientação</button>
+          <div class="text-[9px] text-[#9AADC0] mt-2 text-center">Modo demonstrativo — sem IA real</div>
+        </section>
+      </div>
+
+      <!-- Timeline -->
+      <section class="glass rounded-card p-5">
+        <h2 class="text-sm font-semibold mb-4">Linha do tempo recente</h2>
+        <div class="space-y-3">
+          <div class="flex items-start gap-3">
+            <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background:#38DEB2"></div>
+            <div class="flex-1"><div class="text-sm font-medium">Evento concluído — Show Praça Central</div><div class="text-[10px] text-[#9AADC0]">Há 2 dias · Evidências disponíveis para importação</div></div>
+            <span class="text-[9px] px-2 py-1 rounded-pill" style="background:rgba(56,222,178,.15);color:#38DEB2">Realizado</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background:#B792FF"></div>
+            <div class="flex-1"><div class="text-sm font-medium">Edital salvo no funil</div><div class="text-[10px] text-[#9AADC0]">Há 5 dias · Fit Score 82%</div></div>
+            <span class="text-[9px] px-2 py-1 rounded-pill" style="background:rgba(183,146,255,.15);color:#B792FF">Mapeado</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background:#C9A65B"></div>
+            <div class="flex-1"><div class="text-sm font-medium">Projeto “Cultura em Movimento” criado</div><div class="text-[10px] text-[#9AADC0]">Há 12 dias</div></div>
+            <span class="text-[9px] px-2 py-1 rounded-pill" style="background:rgba(201,166,91,.15);color:#C9A65B">Projeto</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile tab bar -->
+    <nav class="mobile-only fixed bottom-0 left-0 right-0 z-50 px-4 pb-safe pointer-events-none">
+      <div class="pill mx-auto mb-3 px-2 py-2 flex items-center justify-between max-w-md pointer-events-auto" style="border-radius:28px">
+        <button class="tap flex-1 flex flex-col items-center gap-0.5 py-1.5" style="color:#C9A65B"><i data-lucide="route" class="w-5 h-5"></i><span class="text-[9px]">Jornada</span></button>
+        <button class="tap flex-1 flex flex-col items-center gap-0.5 py-1.5 text-[#9AADC0]"><i data-lucide="calendar-days" class="w-5 h-5"></i><span class="text-[9px]">Agenda</span></button>
+        <button class="tap flex-1 flex flex-col items-center gap-0.5 py-1.5 text-[#9AADC0]"><i data-lucide="radar" class="w-5 h-5"></i><span class="text-[9px]">Radar</span></button>
+        <button class="tap flex-1 flex flex-col items-center gap-0.5 py-1.5 text-[#9AADC0]"><i data-lucide="kanban" class="w-5 h-5"></i><span class="text-[9px]">Inscrições</span></button>
+        <button class="tap flex-1 flex flex-col items-center gap-0.5 py-1.5 text-[#9AADC0]"><i data-lucide="briefcase" class="w-5 h-5"></i><span class="text-[9px]">Portfólio</span></button>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<script>
+  lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+  document.documentElement.classList.add('dark');
+</script>
+</body>
+</html>

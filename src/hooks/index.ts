@@ -1,0 +1,2 @@
+// Placeholder — hooks compartilhados.
+export {};
