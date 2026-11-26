@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda &amp; Shows — Culturali Palco &amp; Fomento</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#051321',
+        'deep-navy': '#0E1B2B',
+        'dark-blue-surface': '#091E32',
+        'culturali-gold': '#C9A65B',
+        'highlight-gold': '#F4C66D',
+        'ivory': '#F7F3E9',
+        'secondary-text': '#9AADC0',
+        'cyan-accent': '#00FFFF',
+        'electric-blue': '#3B82F6',
+        'violet-accent': '#8B5CF6',
+        'emerald-accent': '#10D9A3',
+        'alert-red': '#FF6384',
+        'dark-surface': '#051321',
+        'dark-on-surface': '#F7F3E9',
+        'dark-surface-container': '#0E1B2B',
+        'dark-on-surface-container': '#F7F3E9',
+        'dark-surface-container-high': '#091E32',
+        'dark-on-surface-container-high': '#F7F3E9',
+        'dark-primary': '#C9A65B',
+        'dark-on-primary': '#051321',
+        'dark-secondary': '#8B5CF6',
+        'dark-on-secondary': '#04101D',
+        'dark-tertiary': '#00FFFF',
+        'dark-on-tertiary': '#051321',
+        'dark-outline': '#9AADC0',
+        'dark-error': '#FF6384',
+        'dark-on-error': '#051321',
+        'dark-success': '#10D9A3',
+        'dark-on-success': '#051321',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'editorial-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'editorial-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons({ attrs: { 'stroke-width': '1.75' } }));</script>
+</head>
+<body class="bg-midnight text-ivory font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-gradient-to-br from-midnight via-deep-navy to-dark-blue-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-deep-navy/85 backdrop-blur-xl border-r border-ivory/10 p-lg flex-col justify-between gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-lg">
+        <div class="flex items-center gap-md px-sm">
+          <div class="w-10 h-10 rounded-full bg-dark-blue-surface border border-culturali-gold/60 flex items-center justify-center text-highlight-gold shrink-0">
+            <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 27V12l2-4 2 4v15M22 27V12l2-4 2 4v15M8 8V5.5M24 8V5.5M10 15h12M16 11v-3.5M14.5 9h3M10 27V17c2-2 4-2 6-3.5 2 1.5 4 1.5 6 3.5v10M4 27h24"></path>
+              <circle cx="16" cy="18.5" r="1.5"></circle>
+              <path d="M14 27v-4a2 2 0 0 1 4 0v4" fill="currentColor" fill-opacity="0.25"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="font-headline text-headline-sm text-ivory leading-none" data-design-text-token="headline-sm">Culturali</div>
+            <div class="font-body text-label-sm text-secondary-text mt-xs" data-design-text-token="label-sm">Onde a cultura acontece.</div>
+          </div>
+        </div>
+        <div class="rounded-md bg-dark-blue-surface/80 border border-culturali-gold/30 p-md flex items-center gap-md">
+          <div class="w-9 h-9 rounded-DEFAULT bg-culturali-gold/15 border border-culturali-gold/40 flex items-center justify-center text-highlight-gold shrink-0">
+            <i data-lucide="theater" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <div class="font-title text-title-md text-highlight-gold leading-tight" data-design-text-token="title-md">Palco &amp; Fomento</div>
+            <div class="font-body text-label-sm text-secondary-text" data-design-text-token="label-sm">Gestão cultural e editais</div>
+          </div>
+        </div>
+        <nav aria-label="Navegação principal" class="flex flex-col gap-xs">
+          <a href="../dashboard-desktop/DashboardDesktop.html" class="flex items-center gap-md px-lg py-md rounded-full text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/70 font-label text-label-lg">
+            <i data-lucide="home" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-md px-lg py-md rounded-full bg-culturali-gold bg-gradient-to-r from-culturali-gold to-highlight-gold text-midnight font-label text-label-lg shadow-md" aria-current="page">
+            <i data-lucide="calendar-days" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Agenda &amp; Shows</span>
+          </a>
+          <a href="../radar-editais/RadarEditais.html" class="flex items-center gap-md px-lg py-md rounded-full text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/70 font-label text-label-lg">
+            <i data-lucide="radar" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Radar de Editais</span>
+          </a>
+          <a href="../gestao-inscricoes/GestaoInscricoes.html" class="flex items-center gap-md px-lg py-md rounded-full text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/70 font-label text-label-lg">
+            <i data-lucide="kanban" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Inscrições</span>
+          </a>
+          <a href="../gerador-portfolio/GeradorPortfolio.html" class="flex items-center gap-md px-lg py-md rounded-full text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/70 font-label text-label-lg">
+            <i data-lucide="layers" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Portfólio</span>
+          </a>
+        </nav>
+        <div class="border-t border-ivory/10 my-xs"></div>
+        <nav aria-label="Navegação secundária" class="flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-md px-lg py-sm rounded-DEFAULT text-secondary-text hover:text-ivory font-body text-body-md"><i data-lucide="folder-kanban" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span data-design-text-token="body-md">Meus Projetos</span></a>
+          <a href="#" class="flex items-center gap-md px-lg py-sm rounded-DEFAULT text-secondary-text hover:text-ivory font-body text-body-md"><i data-lucide="image" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span data-design-text-token="body-md">Acervo &amp; Evidências</span></a>
+          <a href="#" class="flex items-center gap-md px-lg py-sm rounded-DEFAULT text-secondary-text hover:text-ivory font-body text-body-md"><i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span data-design-text-token="body-md">Contatos &amp; Parcerias</span></a>
+          <a href="#" class="flex items-center gap-md px-lg py-sm rounded-DEFAULT text-secondary-text hover:text-ivory font-body text-body-md"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span data-design-text-token="body-md">Relatórios &amp; Impacto</span></a>
+        </nav>
+      </div>
+      <div class="flex flex-col gap-md">
+        <div class="rounded-md bg-dark-blue-surface border border-electric-blue/30 p-md flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <i data-lucide="infinity" class="w-5 h-5 text-cyan-accent shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-md text-ivory" data-design-text-token="label-md">Hermes Intelligence OS</span>
+          </div>
+          <p class="font-body text-label-sm text-secondary-text" data-design-text-token="label-sm">IA e automação cultural</p>
+        </div>
+        <div class="px-sm font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">v2.1.0 · CULTURALI</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-xl flex flex-col gap-xl">
+
+      <!-- Header -->
+      <header class="flex flex-wrap items-center justify-between gap-lg">
+        <div>
+          <h1 class="font-headline text-headline-lg text-ivory" data-design-text-token="headline-lg">Agenda &amp; Shows</h1>
+          <p class="font-body text-body-md text-secondary-text" data-design-text-token="body-md">Organize suas apresentações e transforme experiências em trajetória.</p>
+        </div>
+        <div class="flex items-center gap-md">
+          <button type="button" class="inline-flex items-center gap-sm px-xl py-md rounded-full bg-culturali-gold bg-gradient-to-r from-culturali-gold to-highlight-gold text-midnight font-label text-label-lg shadow-lg shrink-0">
+            <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Novo Evento</span>
+          </button>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_Hg89Y46OVWZd9ldqdn1-_OHifTA9eHlFRk2Nibcn_oiaMnMNVrNKeIZQxMuBPe89cQ8a6VLz0a_AamVPqeSs8yWIT5bewm-2f88RwSq8bj1sUeE1FT5uH0GverwBOcQPT08QnlKAUIdGU4R7OZ95MD7MIyJ6t3Qv0Hy07Ycxxq3KsPujOGEy93MUWOqoMdcULc9w7y13-5dqm6iBuzk_goCK_5pHMCEtSouVMqhrNdSUt4w" alt="João Silva" class="w-10 h-10 rounded-full object-cover border border-culturali-gold/50 shrink-0">
+        </div>
+      </header>
+
+      <!-- View Switcher & Category Filters -->
+      <section class="flex flex-wrap items-center justify-between gap-md">
+        <div class="inline-flex rounded-full bg-deep-navy border border-ivory/15 p-xs">
+          <button type="button" class="px-lg py-sm rounded-full bg-culturali-gold text-midnight font-label text-label-md" data-design-text-token="label-md">Mensal</button>
+          <button type="button" class="px-lg py-sm rounded-full text-secondary-text hover:text-ivory font-label text-label-md" data-design-text-token="label-md">Semanal</button>
+          <button type="button" class="px-lg py-sm rounded-full text-secondary-text hover:text-ivory font-label text-label-md" data-design-text-token="label-md">Lista</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-sm">
+          <button type="button" class="px-md py-xs rounded-full bg-culturali-gold/20 border border-culturali-gold/50 text-highlight-gold font-label text-label-md" data-design-text-token="label-md">Todos</button>
+          <button type="button" class="px-md py-xs rounded-full bg-deep-navy border border-ivory/15 text-secondary-text hover:text-ivory font-label text-label-md" data-design-text-token="label-md">Show</button>
+          <button type="button" class="px-md py-xs rounded-full bg-deep-navy border border-ivory/15 text-secondary-text hover:text-ivory font-label text-label-md" data-design-text-token="label-md">Oficina</button>
+          <button type="button" class="px-md py-xs rounded-full bg-deep-navy border border-ivory/15 text-secondary-text hover:text-ivory font-label text-label-md" data-design-text-token="label-md">Espetáculo</button>
+          <button type="button" class="px-md py-xs rounded-full bg-deep-navy border border-ivory/15 text-secondary-text hover:text-ivory font-label text-label-md" data-design-text-token="label-md">Reunião</button>
+          <button type="button" class="px-md py-xs rounded-full bg-deep-navy border border-ivory/15 text-secondary-text hover:text-ivory font-label text-label-md" data-design-text-token="label-md">Editais</button>
+        </div>
+      </section>
+
+      <!-- Main Split: Calendar + Event Detail / Checklist -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-lg items-start">
+
+        <!-- Left: Monthly Calendar + Event Cards (7 cols) -->
+        <div class="xl:col-span-7 flex flex-col gap-lg">
+          <article class="rounded-md bg-deep-navy border border-ivory/15 p-lg shadow-xl flex flex-col gap-md">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-ivory" data-design-text-token="headline-sm">Novembro 2026</h2>
+              <div class="flex items-center gap-sm">
+                <button type="button" aria-label="Mês anterior" class="w-9 h-9 rounded-full bg-dark-blue-surface border border-ivory/15 flex items-center justify-center text-ivory"><i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i></button>
+                <button type="button" aria-label="Próximo mês" class="w-9 h-9 rounded-full bg-dark-blue-surface border border-ivory/15 flex items-center justify-center text-ivory"><i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i></button>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-7 gap-xs text-center font-label text-label-sm text-secondary-text">
+              <span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span>
+            </div>
+            <div class="grid grid-cols-7 gap-xs text-center font-body text-body-sm tabular-nums">
+              <span class="py-sm text-secondary-text">1</span><span class="py-sm text-secondary-text">2</span><span class="py-sm text-secondary-text">3</span><span class="py-sm text-secondary-text">4</span><span class="py-sm text-secondary-text">5</span><span class="py-sm text-secondary-text">6</span><span class="py-sm text-secondary-text">7</span>
+              <span class="py-sm text-secondary-text">8</span><span class="py-sm text-secondary-text">9</span><span class="py-sm text-secondary-text">10</span><span class="py-sm text-secondary-text">11</span><span class="py-sm text-secondary-text">12</span><span class="py-sm text-secondary-text">13</span><span class="py-sm text-secondary-text">14</span>
+              <span class="py-sm text-secondary-text">15</span><span class="py-sm text-secondary-text">16</span><span class="py-sm text-secondary-text">17</span><span class="py-sm text-secondary-text">18</span><span class="py-sm text-secondary-text">19</span><span class="py-sm text-secondary-text">20</span><span class="py-sm text-secondary-text">21</span>
+              <span class="py-sm text-secondary-text">22</span>
+              <span class="py-sm rounded-sm bg-dark-blue-surface border border-cyan-accent/40 text-ivory font-label">23</span>
+              <span class="py-sm rounded-sm bg-culturali-gold text-midnight font-label">24</span>
+              <span class="py-sm rounded-sm bg-dark-blue-surface border border-emerald-accent/40 text-ivory">25</span>
+              <span class="py-sm text-secondary-text">26</span>
+              <span class="py-sm rounded-sm bg-dark-blue-surface border border-culturali-gold/40 text-ivory">27</span>
+              <span class="py-sm text-secondary-text">28</span>
+              <span class="py-sm text-secondary-text">29</span><span class="py-sm text-secondary-text">30</span>
+            </div>
+          </article>
+
+          <!-- Event Cards List -->
+          <div class="flex flex-col gap-md">
+            <article class="rounded-md bg-deep-navy/85 backdrop-blur-xl border border-culturali-gold/40 p-md flex flex-wrap sm:flex-nowrap items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuAP7w9ZBYiDWcdZPI0R2C5jYVje4Wdec2lYGxUmuJvqUv7dW5VNPgKtgQM7-27LZ6qFn5jbu98C50ll77nO5xOqnQoxGGgD7hDrGb4GO_Vzbwl_8k0AsZ2aDfiVwnQhpLkEqebfp9NJ8d9Gvwc0hAQqNp1VVr9QP7xU9rWqeyXHExfeEV6-fCyvzL8b8EGnK0XSHMFzzSPG7dHGhNKCna88nw1aEFVOXvnAHZX0IPnJB_C2D_a7i7eCcK1Q" alt="Show Sons da Estrada" class="w-20 h-14 rounded-sm object-cover shrink-0">
+                <div>
+                  <span class="font-label text-label-sm text-highlight-gold uppercase" data-design-text-token="label-sm">Show · 24 NOV · 20H</span>
+                  <h3 class="font-title text-title-md text-ivory" data-design-text-token="title-md">Show — Sons da Estrada</h3>
+                  <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Teatro Municipal — Oliveira/MG · R$ 6.500,00</p>
+                </div>
+              </div>
+              <span class="px-md py-xs rounded-full bg-emerald-accent/15 text-emerald-accent font-label text-label-md shrink-0" data-design-text-token="label-md">Confirmado</span>
+            </article>
+
+            <article class="rounded-md bg-deep-navy/85 backdrop-blur-xl border border-ivory/15 p-md flex flex-wrap sm:flex-nowrap items-center justify-between gap-md">
+              <div class="flex items-center gap-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBz4HWyugi1iEgpbIUYKmRaJ-L09v-lMzuC9wPx3Jt-berbIDl_PO21T7bHYDlYsB9AZwM4c3U8pD_lH6LMd4j-OsMvVk6wgHxnsu2Ejlb2BWzB4Ut8vU-f1y_Snzngar00TGJaBWo7CjkGF8jlpup7bdsXnrmJ9Yh2yeoX4i_cIyXW9IthVpzh-UVTb1s34mYrPfH-VkKpLR2HaTCMFtMfJYMjjIGPxiqTCFk-SwZBi-da-FBzWcYVTVHBpSM" alt="Oficina de Percussão Afro" class="w-20 h-14 rounded-sm object-cover shrink-0">
+                <div>
+                  <span class="font-label text-label-sm text-secondary-text uppercase" data-design-text-token="label-sm">Oficina · 25 NOV · 14H</span>
+                  <h3 class="font-title text-title-md text-ivory" data-design-text-token="title-md">Oficina de Percussão Afro</h3>
+                  <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Centro Cultural São José · R$ 2.800,00</p>
+                </div>
+              </div>
+              <span class="px-md py-xs rounded-full bg-emerald-accent/15 text-emerald-accent font-label text-label-md shrink-0" data-design-text-token="label-md">Confirmado</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right: Event Detail & Production Checklist + Completion Workflow (5 cols) -->
+        <aside class="xl:col-span-5 rounded-md bg-deep-navy/85 backdrop-blur-xl border border-ivory/15 p-lg shadow-xl flex flex-col gap-lg">
+          <div class="relative rounded-DEFAULT overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuAP7w9ZBYiDWcdZPI0R2C5jYVje4Wdec2lYGxUmuJvqUv7dW5VNPgKtgQM7-27LZ6qFn5jbu98C50ll77nO5xOqnQoxGGgD7hDrGb4GO_Vzbwl_8k0AsZ2aDfiVwnQhpLkEqebfp9NJ8d9Gvwc0hAQqNp1VVr9QP7xU9rWqeyXHExfeEV6-fCyvzL8b8EGnK0XSHMFzzSPG7dHGhNKCna88nw1aEFVOXvnAHZX0IPnJB_C2D_a7i7eCcK1Q" alt="Capa do evento Show Sons da Estrada" class="w-full h-36 object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/90 to-midnight/40 p-md flex flex-col justify-end">
+              <span class="font-label text-label-sm text-highlight-gold uppercase" data-design-text-token="label-sm">Evento selecionado</span>
+              <h2 class="font-headline text-headline-sm text-ivory" data-design-text-token="headline-sm">Show — Sons da Estrada</h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md text-body-sm">
+            <div class="rounded-sm bg-dark-blue-surface p-md border border-ivory/10">
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Cachê / Orçamento</span>
+              <div class="font-mono text-title-md text-highlight-gold tabular-nums mt-xs" data-design-text-token="title-md">R$ 6.500,00</div>
+            </div>
+            <div class="rounded-sm bg-dark-blue-surface p-md border border-ivory/10">
+              <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Contratante</span>
+              <div class="font-title text-body-md text-ivory mt-xs" data-design-text-token="body-md">Sec. Cultura Oliveira</div>
+            </div>
+          </div>
+
+          <!-- Production Checklist -->
+          <div class="flex flex-col gap-sm">
+            <h3 class="font-title text-title-md text-ivory" data-design-text-token="title-md">Checklist de Produção</h3>
+            <label class="flex items-center gap-sm font-body text-body-sm text-ivory"><input type="checkbox" checked class="rounded bg-dark-blue-surface border-ivory/25 text-emerald-accent focus:ring-culturali-gold"><span data-design-text-token="body-sm">Som e rider técnico confirmados</span></label>
+            <label class="flex items-center gap-sm font-body text-body-sm text-ivory"><input type="checkbox" checked class="rounded bg-dark-blue-surface border-ivory/25 text-emerald-accent focus:ring-culturali-gold"><span data-design-text-token="body-sm">Iluminação cênica alinhada</span></label>
+            <label class="flex items-center gap-sm font-body text-body-sm text-ivory"><input type="checkbox" class="rounded bg-dark-blue-surface border-ivory/25 text-emerald-accent focus:ring-culturali-gold"><span data-design-text-token="body-sm">Camarim e transporte da equipe</span></label>
+            <label class="flex items-center gap-sm font-body text-body-sm text-ivory"><input type="checkbox" checked class="rounded bg-dark-blue-surface border-ivory/25 text-emerald-accent focus:ring-culturali-gold"><span data-design-text-token="body-sm">Contrato assinado anexado</span></label>
+          </div>
+
+          <!-- Completion Action -->
+          <div class="rounded-DEFAULT bg-dark-blue-surface border border-culturali-gold/35 p-md flex flex-col gap-md">
+            <div>
+              <h4 class="font-label text-label-lg text-ivory" data-design-text-token="label-lg">Concluir Evento</h4>
+              <p class="font-body text-body-sm text-secondary-text mt-xs" data-design-text-token="body-sm">
+                Este evento foi realizado. Deseja adicionar as fotos, vídeos e informações ao seu Portfólio Cultural? Importar evidências não publica automaticamente.
+              </p>
+            </div>
+            <div class="flex flex-col gap-sm">
+              <button type="button" class="w-full py-sm px-md rounded-full bg-culturali-gold bg-gradient-to-r from-culturali-gold to-highlight-gold text-midnight font-label text-label-md" data-design-text-token="label-md">
+                Concluir e adicionar ao portfólio
+              </button>
+              <button type="button" class="w-full py-sm px-md rounded-full bg-deep-navy border border-ivory/15 text-ivory font-label text-label-md" data-design-text-token="label-md">
+                Apenas concluir
+              </button>
+            </div>
+          </div>
+        </aside>
+
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

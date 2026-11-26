@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 
 interface BottomSheetProps {
@@ -9,6 +9,8 @@ interface BottomSheetProps {
 }
 
 export function BottomSheet({ open, title, children, onClose }: BottomSheetProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
@@ -18,6 +20,19 @@ export function BottomSheet({ open, title, children, onClose }: BottomSheetProps
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
+  // Mantém o painel animado fora da árvore de acessibilidade e do foco quando fechado.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open) {
+      dialog.removeAttribute('inert');
+      dialog.removeAttribute('aria-hidden');
+    } else {
+      dialog.setAttribute('inert', '');
+      dialog.setAttribute('aria-hidden', 'true');
+    }
+  }, [open]);
+
   return (
     <>
       <div
@@ -26,8 +41,9 @@ export function BottomSheet({ open, title, children, onClose }: BottomSheetProps
         aria-hidden="true"
       />
       <div
+        ref={dialogRef}
         role="dialog"
-        aria-modal="true"
+        aria-modal={open}
         aria-label={title}
         className={`fixed bottom-0 left-0 right-0 z-50 glass-strong rounded-modal pb-safe transition-transform duration-300 ${
           open ? 'translate-y-0' : 'translate-y-full'

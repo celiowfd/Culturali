@@ -9,19 +9,10 @@ import {
   ShieldCheck,
   Target,
 } from 'lucide-react';
+import { useWorkspace } from '@/app/providers';
 import { HeroBanner } from '@/components/layout/HeroBanner';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { StatusBadge } from '@/components/ui/StatusBadge';
-
-const stages = [
-  { icon: Lightbulb, title: 'Ideia', hint: 'Intenção cultural', accent: '#C9A65B', status: 'Concluído', tone: 'mint' as const },
-  { icon: FileText, title: 'Projeto', hint: 'Estrutura e metas', accent: '#C9A65B', status: 'Concluído', tone: 'mint' as const },
-  { icon: Target, title: 'Oportunidade', hint: 'Radar de editais', accent: '#B792FF', status: '3 em andamento', tone: 'cyan' as const },
-  { icon: CalendarCheck, title: 'Execução', hint: 'Agenda & shows', accent: '#33D8EE', status: '2 ativos', tone: 'cyan' as const },
-  { icon: ShieldCheck, title: 'Evidência', hint: 'Comprovação', accent: '#38DEB2', status: 'Pendente', tone: 'muted' as const },
-  { icon: BriefcaseBusiness, title: 'Portfólio', hint: 'Trajetória', accent: '#38DEB2', status: '68% completo', tone: 'muted' as const },
-  { icon: ChartNoAxesColumnIncreasing, title: 'Impacto', hint: 'Resultado territorial', accent: '#FF778F', status: 'A medir', tone: 'muted' as const },
-];
 
 const timeline = [
   { title: 'Evento concluído — Show Praça Central', detail: 'Há 2 dias · Evidências disponíveis para importação', tone: 'mint' as const, badge: 'Realizado' },
@@ -30,6 +21,25 @@ const timeline = [
 ];
 
 export function JornadaPage() {
+  const { events, applications, achievements } = useWorkspace();
+
+  const stages = [
+    { icon: Lightbulb, title: 'Ideia', hint: 'Intenção cultural', accent: '#C9A65B', status: 'Concluído', tone: 'mint' as const },
+    { icon: FileText, title: 'Projeto', hint: 'Estrutura e metas', accent: '#C9A65B', status: 'Concluído', tone: 'mint' as const },
+    { icon: Target, title: 'Oportunidade', hint: 'Radar de editais', accent: '#8B5CF6', status: `${applications.length} em andamento`, tone: 'cyan' as const },
+    { icon: CalendarCheck, title: 'Execução', hint: 'Agenda & shows', accent: '#00FFFF', status: `${events.filter((event) => event.status === 'Confirmado').length} ativos`, tone: 'cyan' as const },
+    { icon: ShieldCheck, title: 'Evidência', hint: 'Comprovação', accent: '#10D9A3', status: `${achievements.length} no acervo`, tone: 'mint' as const },
+    { icon: BriefcaseBusiness, title: 'Portfólio', hint: 'Trajetória', accent: '#10D9A3', status: `${achievements.length} realizações`, tone: 'muted' as const },
+    { icon: ChartNoAxesColumnIncreasing, title: 'Impacto', hint: 'Resultado territorial', accent: '#FF6384', status: 'A medir', tone: 'muted' as const },
+  ];
+
+  const metrics = [
+    { v: events.filter((event) => event.status === 'Confirmado').length, l: 'Projetos ativos', c: '#C9A65B' },
+    { v: applications.length, l: 'Inscrições', c: '#8B5CF6' },
+    { v: events.length, l: 'Eventos', c: '#00FFFF' },
+    { v: achievements.length, l: 'Evidências', c: '#10D9A3' },
+  ];
+
   return (
     <div className="space-y-5">
       <div className="glass rounded-card px-4 py-3 flex items-center gap-3">
@@ -71,12 +81,7 @@ export function JornadaPage() {
             <div className="h-full rounded-pill" style={{ width: '57%', background: 'linear-gradient(90deg,#C9A65B,#33D8EE,#B792FF,#38DEB2)' }} />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
-            {[
-              { v: 2, l: 'Projetos ativos', c: '#C9A65B' },
-              { v: 3, l: 'Inscrições', c: '#B792FF' },
-              { v: 4, l: 'Eventos', c: '#33D8EE' },
-              { v: 12, l: 'Evidências', c: '#38DEB2' },
-            ].map(({ v, l, c }) => (
+            {metrics.map(({ v, l, c }) => (
               <div key={l}>
                 <div className="text-xl font-bold" style={{ color: c }}>{v}</div>
                 <div className="text-[10px] text-muted">{l}</div>

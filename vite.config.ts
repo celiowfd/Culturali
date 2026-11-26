@@ -10,5 +10,10 @@ export default defineConfig({
       '@contracts': path.resolve(__dirname, 'contracts'),
     },
   },
-  server: { port: 5173 },
+  server: {
+    port: 5173,
+    watch: {
+      ignored: ['**/node_modules/**', '**/*.crdownload', '**/*.part'],
+    },
+  },
 });

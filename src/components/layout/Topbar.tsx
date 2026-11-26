@@ -29,7 +29,7 @@ export function Topbar() {
         </button>
         <button type="button" className="tap w-9 h-9 rounded-full glass flex items-center justify-center relative" aria-label="Notificações">
           <Bell size={16} aria-hidden="true" />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style={{ background: '#FF778F' }} />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style={{ background: '#FF6384' }} />
         </button>
         <div className="flex items-center gap-2 glass rounded-pill pl-1 pr-3 py-1">
           <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold" style={{ background: 'linear-gradient(135deg,#C9A65B,#B792FF)' }}>

@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Palco &amp; Fomento — Mobile PWA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#051321',
+        'deep-navy': '#0E1B2B',
+        'dark-blue-surface': '#091E32',
+        'culturali-gold': '#C9A65B',
+        'highlight-gold': '#F4C66D',
+        'ivory': '#F7F3E9',
+        'secondary-text': '#9AADC0',
+        'cyan-accent': '#00FFFF',
+        'electric-blue': '#3B82F6',
+        'violet-accent': '#8B5CF6',
+        'emerald-accent': '#10D9A3',
+        'alert-red': '#FF6384',
+        'dark-surface': '#051321',
+        'dark-on-surface': '#F7F3E9',
+        'dark-surface-container': '#0E1B2B',
+        'dark-on-surface-container': '#F7F3E9',
+        'dark-surface-container-high': '#091E32',
+        'dark-on-surface-container-high': '#F7F3E9',
+        'dark-primary': '#C9A65B',
+        'dark-on-primary': '#051321',
+        'dark-secondary': '#8B5CF6',
+        'dark-on-secondary': '#04101D',
+        'dark-tertiary': '#00FFFF',
+        'dark-on-tertiary': '#051321',
+        'dark-outline': '#9AADC0',
+        'dark-error': '#FF6384',
+        'dark-on-error': '#051321',
+        'dark-success': '#10D9A3',
+        'dark-on-success': '#051321',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'editorial-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'editorial-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons({ attrs: { 'stroke-width': '1.75' } }));</script>
+</head>
+<body class="bg-midnight text-ivory font-body antialiased">
+  <div class="min-h-[884px] w-full bg-gradient-to-b from-midnight via-deep-navy to-dark-blue-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Frosted iOS Safe-Area Header -->
+    <header class="sticky top-0 z-30 bg-deep-navy/85 backdrop-blur-xl border-b border-ivory/10 px-lg py-md flex items-center justify-between gap-md">
+      <div class="flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-full bg-dark-blue-surface border border-culturali-gold/60 flex items-center justify-center text-highlight-gold shrink-0">
+          <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 27V12l2-4 2 4v15M22 27V12l2-4 2 4v15M8 8V5.5M24 8V5.5M10 15h12M16 11v-3.5M14.5 9h3M10 27V17c2-2 4-2 6-3.5 2 1.5 4 1.5 6 3.5v10M4 27h24"></path>
+            <circle cx="16" cy="18.5" r="1.5"></circle>
+            <path d="M14 27v-4a2 2 0 0 1 4 0v4" fill="currentColor" fill-opacity="0.25"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="font-headline text-title-md text-ivory leading-tight" data-design-text-token="title-md">Palco &amp; Fomento</div>
+          <div class="font-body text-label-sm text-secondary-text leading-tight" data-design-text-token="label-sm">Culturali · PWA</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-sm">
+        <button type="button" aria-label="Notificações" class="relative w-11 h-11 rounded-full bg-dark-blue-surface/80 border border-ivory/15 flex items-center justify-center text-ivory">
+          <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+          <span class="w-2 h-2 rounded-full bg-cyan-accent absolute top-2.5 right-2.5"></span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_Hg89Y46OVWZd9ldqdn1-_OHifTA9eHlFRk2Nibcn_oiaMnMNVrNKeIZQxMuBPe89cQ8a6VLz0a_AamVPqeSs8yWIT5bewm-2f88RwSq8bj1sUeE1FT5uH0GverwBOcQPT08QnlKAUIdGU4R7OZ95MD7MIyJ6t3Qv0Hy07Ycxxq3KsPujOGEy93MUWOqoMdcULc9w7y13-5dqm6iBuzk_goCK_5pHMCEtSouVMqhrNdSUt4w" alt="João Silva" class="w-10 h-10 rounded-full object-cover border border-culturali-gold/60">
+      </div>
+    </header>
+
+    <main class="px-lg pt-lg flex flex-col gap-xl">
+      <!-- Compact Hero Banner -->
+      <section class="relative rounded-lg overflow-hidden border border-ivory/15 bg-dark-blue-surface shadow-xl">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLsWm-VOHc9oCFPwtYY6XR8DEHGikfLp1wdixuSvNRfEkJIj_YC_EOd0Lh7U-G8SiZtc3NPBE3NNTVdr6qe3tK6y6Cbrjje2cV9424yLbvLnVebGhWb1xWqetmKFae8nQuxhN11_J7vfF8SYQLyStFEUOl2d_4Qi0z-kmuJ8SJibUs_EtlvR2TwDc2btPT56BG6cMIO7ljcsCGwb2dRLtIyImV9XZNWO8djN1CobIA0VcOS5ziaq2a3IKycw" alt="Músico brasileiro com violão" class="w-full h-40 object-cover object-center opacity-80">
+        <div class="absolute inset-0 bg-gradient-to-t from-midnight/95 via-deep-navy/70 to-transparent"></div>
+        <div class="absolute inset-0 p-lg flex flex-col justify-end gap-xs">
+          <h1 class="font-display text-display-lg-mobile text-ivory" data-design-text-token="display-lg-mobile">
+            Olá, <span class="text-highlight-gold">João!</span>
+          </h1>
+          <p class="font-body text-body-sm text-ivory/90" data-design-text-token="body-sm">
+            Aqui está o panorama da sua jornada cultural.
+          </p>
+        </div>
+      </section>
+
+      <!-- Quick Actions Grid (2x2 touch targets >= 44px) -->
+      <section class="grid grid-cols-2 gap-md">
+        <button type="button" class="min-h-14 rounded-md bg-deep-navy/80 backdrop-blur-xl border border-culturali-gold/40 p-md flex items-center gap-sm active:scale-[0.98] transition-transform duration-state-change">
+          <i data-lucide="calendar-plus" class="w-5 h-5 text-highlight-gold shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md text-ivory text-left" data-design-text-token="label-md">Novo Evento</span>
+        </button>
+        <button type="button" class="min-h-14 rounded-md bg-deep-navy/80 backdrop-blur-xl border border-violet-accent/40 p-md flex items-center gap-sm active:scale-[0.98] transition-transform duration-state-change">
+          <i data-lucide="radar" class="w-5 h-5 text-violet-accent shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md text-ivory text-left" data-design-text-token="label-md">Explorar Radar</span>
+        </button>
+        <button type="button" class="min-h-14 rounded-md bg-deep-navy/80 backdrop-blur-xl border border-electric-blue/40 p-md flex items-center gap-sm active:scale-[0.98] transition-transform duration-state-change">
+          <i data-lucide="bookmark-plus" class="w-5 h-5 text-electric-blue shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md text-ivory text-left" data-design-text-token="label-md">Salvar Edital</span>
+        </button>
+        <button type="button" class="min-h-14 rounded-md bg-deep-navy/80 backdrop-blur-xl border border-cyan-accent/40 p-md flex items-center gap-sm active:scale-[0.98] transition-transform duration-state-change">
+          <i data-lucide="layers" class="w-5 h-5 text-cyan-accent shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-md text-ivory text-left" data-design-text-token="label-md">Portfólio</span>
+        </button>
+      </section>
+
+      <!-- Horizontal KPI Strip -->
+      <section class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-ivory" data-design-text-token="headline-sm">Resumo da Semana</h2>
+          <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Demo</span>
+        </div>
+        <div class="flex gap-md overflow-x-auto pb-xs snap-x">
+          <article class="snap-start shrink-0 w-44 rounded-md bg-deep-navy/80 backdrop-blur-xl border border-culturali-gold/35 p-lg flex flex-col gap-xs">
+            <i data-lucide="calendar-check" class="w-5 h-5 text-highlight-gold" aria-hidden="true"></i>
+            <div class="font-headline text-headline-lg text-ivory tabular-nums" data-design-text-token="headline-lg">4</div>
+            <div class="font-label text-label-md text-ivory" data-design-text-token="label-md">Eventos na semana</div>
+            <div class="font-body text-label-sm text-emerald-accent" data-design-text-token="label-sm">+2 vs anterior</div>
+          </article>
+
+          <article class="snap-start shrink-0 w-44 rounded-md bg-deep-navy/80 backdrop-blur-xl border border-violet-accent/35 p-lg flex flex-col gap-xs">
+            <i data-lucide="target" class="w-5 h-5 text-violet-accent" aria-hidden="true"></i>
+            <div class="font-headline text-headline-lg text-ivory tabular-nums" data-design-text-token="headline-lg">12</div>
+            <div class="font-label text-label-md text-ivory" data-design-text-token="label-md">Editais compatíveis</div>
+            <div class="font-body text-label-sm text-emerald-accent" data-design-text-token="label-sm">3 novos hoje</div>
+          </article>
+
+          <article class="snap-start shrink-0 w-44 rounded-md bg-deep-navy/80 backdrop-blur-xl border border-alert-red/35 p-lg flex flex-col gap-xs">
+            <i data-lucide="hourglass" class="w-5 h-5 text-alert-red" aria-hidden="true"></i>
+            <div class="font-headline text-headline-lg text-ivory tabular-nums" data-design-text-token="headline-lg">2</div>
+            <div class="font-label text-label-md text-ivory" data-design-text-token="label-md">Encerram em 7 dias</div>
+            <div class="font-body text-label-sm text-alert-red" data-design-text-token="label-sm">Atenção ao prazo</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Upcoming Events -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-ivory" data-design-text-token="headline-sm">Próximos Eventos</h2>
+          <a href="#" class="font-label text-label-md text-highlight-gold" data-design-text-token="label-md">Ver todos</a>
+        </div>
+
+        <article class="rounded-md bg-deep-navy/80 backdrop-blur-xl border border-ivory/15 p-md flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCuAP7w9ZBYiDWcdZPI0R2C5jYVje4Wdec2lYGxUmuJvqUv7dW5VNPgKtgQM7-27LZ6qFn5jbu98C50ll77nO5xOqnQoxGGgD7hDrGb4GO_Vzbwl_8k0AsZ2aDfiVwnQhpLkEqebfp9NJ8d9Gvwc0hAQqNp1VVr9QP7xU9rWqeyXHExfeEV6-fCyvzL8b8EGnK0XSHMFzzSPG7dHGhNKCna88nw1aEFVOXvnAHZX0IPnJB_C2D_a7i7eCcK1Q" alt="Show Sons da Estrada" class="w-16 h-16 rounded-sm object-cover shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="font-label text-label-sm text-highlight-gold tabular-nums" data-design-text-token="label-sm">QUI 24 NOV · 20H</div>
+            <h3 class="font-title text-title-md text-ivory" data-design-text-token="title-md">Show — Sons da Estrada</h3>
+            <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Teatro Municipal — Oliveira/MG</p>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-emerald-accent/15 text-emerald-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Confirmado</span>
+        </article>
+
+        <article class="rounded-md bg-deep-navy/80 backdrop-blur-xl border border-ivory/15 p-md flex items-center gap-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBz4HWyugi1iEgpbIUYKmRaJ-L09v-lMzuC9wPx3Jt-berbIDl_PO21T7bHYDlYsB9AZwM4c3U8pD_lH6LMd4j-OsMvVk6wgHxnsu2Ejlb2BWzB4Ut8vU-f1y_Snzngar00TGJaBWo7CjkGF8jlpup7bdsXnrmJ9Yh2yeoX4i_cIyXW9IthVpzh-UVTb1s34mYrPfH-VkKpLR2HaTCMFtMfJYMjjIGPxiqTCFk-SwZBi-da-FBzWcYVTVHBpSM" alt="Oficina de Percussão Afro" class="w-16 h-16 rounded-sm object-cover shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="font-label text-label-sm text-highlight-gold tabular-nums" data-design-text-token="label-sm">SEX 25 NOV · 14H</div>
+            <h3 class="font-title text-title-md text-ivory" data-design-text-token="title-md">Oficina de Percussão Afro</h3>
+            <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Centro Cultural São José</p>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-emerald-accent/15 text-emerald-accent font-label text-label-sm shrink-0" data-design-text-token="label-sm">Confirmado</span>
+        </article>
+      </section>
+
+      <!-- Editais Prazos -->
+      <section class="rounded-md bg-deep-navy/80 backdrop-blur-xl border border-ivory/15 p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-ivory" data-design-text-token="headline-sm">Prazos de Editais</h2>
+          <span class="font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Ilustrativo</span>
+        </div>
+        <div class="rounded-DEFAULT bg-dark-blue-surface/80 border border-ivory/10 p-md flex items-center justify-between gap-sm">
+          <div>
+            <h3 class="font-label text-label-lg text-ivory" data-design-text-token="label-lg">PNAB 2026 — Música</h3>
+            <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Ministério da Cultura</p>
+          </div>
+          <span class="px-md py-xs rounded-full bg-alert-red/15 border border-alert-red/40 text-alert-red font-label text-label-sm shrink-0" data-design-text-token="label-sm">3 dias</span>
+        </div>
+      </section>
+
+      <!-- Portfolio Banner -->
+      <section class="relative rounded-lg overflow-hidden border border-culturali-gold/30 bg-dark-blue-surface">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaitpSjBcuKFF3icQoEovB57LC2jFlRgvSuTaPL81l73Wyk8BjaKh2DF9knXSfQxFltnFgIMzes5lXmtnpPv6LEhP7s0g-KFfb3ZQT41zq0fuSi26irf6zRMbvEXOyNDcY9bjVzjGrA2NRAUiTEh_aMrmFnhq44DCaAHPOH1gqA3fg5ON84HDh1DqEoJHPiMXxSy-XrNBpFgGKAUmmcdpEB0LGtw1EITjXrHGDd6MG7X9AZNTm1dMB_UU" alt="Sua trajetória em destaque" class="w-full h-40 object-cover opacity-75">
+        <div class="absolute inset-0 bg-gradient-to-t from-midnight/95 via-deep-navy/80 to-transparent p-lg flex flex-col justify-end gap-sm">
+          <h2 class="font-editorial text-editorial-lg-mobile text-ivory" data-design-text-token="editorial-lg-mobile">Sua trajetória em destaque.</h2>
+          <button type="button" class="self-start px-lg py-sm rounded-full bg-gradient-to-r from-culturali-gold to-highlight-gold text-midnight font-label text-label-md">
+            <span data-design-text-token="label-md">Gerar Portfólio Agora</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Chiquitinho Assistant Trigger -->
+    <button type="button" aria-label="Conversar com o Chiquitinho" class="fixed right-lg bottom-24 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-cyan-accent via-electric-blue to-violet-accent p-xs shadow-2xl border border-ivory/30 active:scale-95 transition-transform duration-state-change">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAP6wydVAmyYXpgOsa1RmFujd_RdUKJUmw4hVA2N9Fii73ZfBFQYCMxUh_4z8jq1sA8pkZE8yUNGo-5KDP0Qv4NaxtMmnc4R-mY_AQa9TFqMu64GYK8s9mjUMWU-vDGqrsGZMAfz2T6xDyQfAa-U3lBGgYFxqKhAI9EQAT_-1p4UR6_f9Z5AuMaP9-BJEnVjOHGYkGv5yBWEcQVugWr6ODlWhDFIzzUUTGKC3lu3QZ7Lfl58WIBOzKSOp730g" alt="Chiquitinho" class="w-full h-full rounded-full object-cover">
+    </button>
+
+    <!-- Floating Glass Bottom Tab Bar -->
+    <nav aria-label="Navegação móvel" class="fixed bottom-md inset-x-md z-40 rounded-xl bg-deep-navy/90 backdrop-blur-xl border border-ivory/15 px-sm py-sm shadow-2xl grid grid-cols-5 gap-xs">
+      <a href="#" class="min-h-11 flex flex-col items-center justify-center gap-xs rounded-md bg-culturali-gold/20 text-highlight-gold" aria-current="page">
+        <i data-lucide="home" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Início</span>
+      </a>
+      <a href="#" class="min-h-11 flex flex-col items-center justify-center gap-xs rounded-md text-secondary-text">
+        <i data-lucide="calendar-days" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Agenda</span>
+      </a>
+      <a href="#" class="min-h-11 flex flex-col items-center justify-center gap-xs rounded-md text-secondary-text">
+        <i data-lucide="radar" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Radar</span>
+      </a>
+      <a href="#" class="min-h-11 flex flex-col items-center justify-center gap-xs rounded-md text-secondary-text">
+        <i data-lucide="kanban" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Inscrições</span>
+      </a>
+      <a href="#" class="min-h-11 flex flex-col items-center justify-center gap-xs rounded-md text-secondary-text">
+        <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Portfólio</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

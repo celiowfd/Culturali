@@ -1,162 +1,237 @@
-import {
-  Award,
-  Bell,
-  Bot,
-  Calendar,
-  CalendarPlus,
-  Clock,
-  FileCheck,
-  FileText,
-  Info,
-  Radar,
-  Target,
-} from 'lucide-react';
+import { Bell, BellRing, Calendar, CalendarPlus, Clock, FileCheck, Info, Layers, Radar, Target, Theater } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { HeroBanner } from '@/components/layout/HeroBanner';
-import { ActionButton } from '@/components/ui/ActionButton';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { MetricCard } from '@/components/ui/MetricCard';
-import { StatusBadge } from '@/components/ui/StatusBadge';
+import { APPLICATION_STAGES, useWorkspace } from '@/app/providers';
+import type { ApplicationStage, EventStatus } from '@/app/providers';
+import { media } from '@/lib/media';
+
+const statusTone: Record<EventStatus, string> = {
+  Confirmado: 'bg-mint/15 border border-mint/40 text-mint',
+  'Em negociação': 'bg-gold/15 border border-gold/45 text-gold-light',
+  Realizado: 'bg-electric/15 border border-electric/40 text-electric',
+  Cancelado: 'bg-coral/15 border border-coral/40 text-coral',
+};
+
+const stageColors: Record<ApplicationStage, string> = {
+  triagem: '#9AADC0',
+  elaboracao: '#3B82F6',
+  inscritos: '#8B5CF6',
+  aprovados: '#10D9A3',
+};
+
+const stageLabels: Record<ApplicationStage, string> = {
+  triagem: 'Em elaboração',
+  elaboracao: 'Em elaboração',
+  inscritos: 'Inscritos',
+  aprovados: 'Aprovados',
+};
+
+const shortcuts = [
+  { label: 'Novo Evento', icon: CalendarPlus, color: '#F4C66D', to: '/agenda' },
+  { label: 'Explorar Radar', icon: Radar, color: '#8B5CF6', to: '/radar' },
+  { label: 'Salvar Edital', icon: Bell, color: '#3B82F6', to: '/radar' },
+  { label: 'Atualizar Portfólio', icon: Layers, color: '#00FFFF', to: '/portfolio' },
+];
+
+function weekday(date: string): string {
+  return new Intl.DateTimeFormat('pt-BR', { weekday: 'short' }).format(new Date(`${date}T12:00:00`)).replace('.', '').toUpperCase();
+}
+
+function day(date: string): string {
+  return date.slice(-2);
+}
 
 export function DashboardPage() {
   const navigate = useNavigate();
+  const { events, opportunities, applications, achievements } = useWorkspace();
+
+  const urgent = opportunities.filter((item) => item.deadlineDays <= 7);
+  const upcoming = [...events].sort((a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`)).slice(0, 3);
+  const submitted = applications.filter((item) => item.stage === 'inscritos' || item.stage === 'aprovados').length;
+  const totalApplications = Math.max(applications.length, 1);
+
+  const kpis = [
+    { label: 'Eventos na semana', value: events.length, hint: 'Dados da sessão', icon: Calendar, color: '#C9A65B', border: 'border-gold/40', tint: 'bg-gold/15' },
+    { label: 'Editais compatíveis', value: opportunities.length, hint: 'Exemplos ilustrativos', icon: Target, color: '#8B5CF6', border: 'border-violet/40', tint: 'bg-violet/15' },
+    { label: 'Encerram em 7 dias', value: urgent.length, hint: 'Atenção ao prazo', icon: Clock, color: '#FF6384', border: 'border-coral/40', tint: 'bg-coral/15' },
+    { label: 'Projetos enviados', value: submitted, hint: `${achievements.length} realizações no acervo`, icon: FileCheck, color: '#10D9A3', border: 'border-mint/40', tint: 'bg-mint/15' },
+  ];
 
   return (
-    <div className="space-y-5">
-      <div className="glass rounded-card px-4 py-3 flex items-center gap-3">
-        <Info size={20} style={{ color: '#33D8EE' }} aria-hidden="true" />
-        <p className="text-xs text-muted">
-          <strong className="text-white">Dados demonstrativos.</strong> Nenhum dado é persistido neste protótipo.
+    <div className="flex flex-col gap-md">
+      <div className="glass rounded-lg px-lg py-sm flex items-center gap-sm">
+        <Info size={18} className="text-cyan shrink-0" aria-hidden="true" />
+        <p className="font-body text-label-sm text-secondary-text">
+          <strong className="text-ivory">Dados demonstrativos.</strong> Métricas ilustrativas e estado apenas nesta sessão — nada é persistido.
         </p>
       </div>
 
-      <HeroBanner
-        eyebrow="PAINEL OPERACIONAL"
-        title="Olá, João!"
-        description="Aqui está o panorama da sua jornada cultural."
-        badges={['Agente Cultural', 'Readiness 68%']}
-      />
-
-      <section>
-        <h2 className="text-xs font-semibold text-muted uppercase tracking-wider mb-3 px-1">Atalhos</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <ActionButton icon={CalendarPlus} label="Novo Evento" hint="Agenda & Shows" accent="#C9A65B" onClick={() => navigate('/agenda')} />
-          <ActionButton icon={Radar} label="Explorar Radar" hint="Editais" accent="#B792FF" onClick={() => navigate('/radar')} />
-          <ActionButton icon={Bell} label="Salvar Edital" hint="Funil" accent="#38DEB2" onClick={() => navigate('/radar')} />
-          <ActionButton icon={FileText} label="Atualizar Portfólio" hint="Gerador" accent="#33D8EE" onClick={() => navigate('/portfolio')} />
+      <section className="relative rounded-xl overflow-hidden border border-ivory/15 bg-dark-blue-surface shadow-2xl min-h-44">
+        <img src={media.hero} alt="Músico brasileiro com violão sob luz dourada" className="w-full h-44 object-cover object-right" />
+        <div className="absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-midnight via-deep-navy/85 to-transparent" />
+        <div className="hidden sm:flex absolute top-md right-md items-center gap-sm">
+          <button type="button" aria-label="Buscar no sistema" onClick={() => navigate('/radar')} className="tap w-9 h-9 rounded-pill glass flex items-center justify-center text-ivory hover:border-gold/50">
+            <Radar size={16} aria-hidden="true" />
+          </button>
+          <button type="button" aria-label="Notificações" className="tap relative w-9 h-9 rounded-pill glass flex items-center justify-center text-ivory hover:border-gold/50">
+            <Bell size={16} aria-hidden="true" />
+            <span className="w-2 h-2 rounded-pill bg-cyan absolute top-2 right-2" />
+          </button>
+          <div className="flex items-center gap-sm pl-xs pr-md py-xs rounded-pill glass">
+            <img src={media.avatar} alt="João Silva" className="w-7 h-7 rounded-pill object-cover border border-gold/60" />
+            <div className="text-left">
+              <div className="font-label text-label-sm text-ivory leading-tight">João Silva</div>
+              <div className="font-body text-label-sm text-secondary-text leading-tight">Agente Cultural</div>
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-y-0 left-0 p-lg sm:p-xl flex flex-col justify-center max-w-md gap-xs">
+          <div className="flex items-center gap-md">
+            <div className="w-11 h-11 rounded-lg glass flex items-center justify-center text-gold-light shrink-0">
+              <Theater size={24} aria-hidden="true" />
+            </div>
+            <h1 className="font-display text-display-lg-mobile text-ivory">Palco <span className="text-gold-light">&amp; Fomento</span></h1>
+          </div>
+          <p className="font-body text-body-sm text-ivory text-pretty">Planeje, produza, capte recursos e fortaleça sua trajetória cultural.</p>
         </div>
       </section>
 
-      <section>
-        <h2 className="text-xs font-semibold text-muted uppercase tracking-wider mb-3 px-1">Indicadores</h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <MetricCard icon={Calendar} value={3} label="Eventos na agenda" accent="gold" hint="+2" demo />
-          <MetricCard icon={Target} value={7} label="Oportunidades" accent="violet" demo />
-          <MetricCard icon={Clock} value={1} label="Prazos urgentes" accent="coral" demo />
-          <MetricCard icon={FileCheck} value={2} label="Inscrições" accent="mint" demo />
+      <section className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-md">
+        <div className="min-w-0">
+          <h2 className="font-headline text-headline-md text-ivory">Olá, João!</h2>
+          <p className="font-body text-body-sm text-secondary-text">Aqui está o panorama da sua jornada cultural.</p>
         </div>
-      </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <GlassCard>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-semibold">Próximos eventos</h2>
-            <button type="button" className="text-xs font-semibold" style={{ color: '#C9A65B' }} onClick={() => navigate('/agenda')}>Ver todos</button>
-          </div>
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-btn flex flex-col items-center justify-center shrink-0" style={{ background: 'rgba(201,166,91,.15)' }}>
-                <span className="text-[9px] font-bold uppercase" style={{ color: '#C9A65B' }}>Nov</span>
-                <span className="text-base font-bold leading-none" style={{ color: '#C9A65B' }}>28</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="font-semibold text-sm truncate">Show — Praça Central</div>
-                <div className="text-xs text-muted truncate">São Paulo, SP · 20:00</div>
-              </div>
-              <StatusBadge tone="mint">Confirmado</StatusBadge>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-btn flex flex-col items-center justify-center shrink-0" style={{ background: 'rgba(183,146,255,.15)' }}>
-                <span className="text-[9px] font-bold uppercase" style={{ color: '#B792FF' }}>Dez</span>
-                <span className="text-base font-bold leading-none" style={{ color: '#B792FF' }}>05</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="font-semibold text-sm truncate">Oficina de Percussão</div>
-                <div className="text-xs text-muted truncate">Centro Cultural · 14:00</div>
-              </div>
-              <StatusBadge tone="coral">Negociação</StatusBadge>
-            </div>
-          </div>
-        </GlassCard>
-
-        <GlassCard>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-semibold">Prazos urgentes</h2>
-            <button type="button" className="text-xs font-semibold" style={{ color: '#C9A65B' }} onClick={() => navigate('/radar')}>Radar</button>
-          </div>
-          <div className="glass rounded-btn p-3 flex items-start gap-3">
-            <div className="w-9 h-9 rounded-btn flex items-center justify-center shrink-0" style={{ background: 'rgba(201,166,91,.18)' }}>
-              <Award size={16} style={{ color: '#C9A65B' }} aria-hidden="true" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="font-semibold text-sm truncate">Edital de Fomento à Música</div>
-              <div className="text-xs text-muted truncate">Instituição X · Nacional · até R$ 50.000</div>
-              <div className="flex items-center gap-2 mt-2">
-                <StatusBadge tone="coral">Encerra em 3 dias</StatusBadge>
-                <span className="text-[9px] text-muted">Fit Score: 82%</span>
-              </div>
-            </div>
-          </div>
-        </GlassCard>
-      </div>
-
-      <GlassCard>
-        <h2 className="text-sm font-semibold mb-4">Inscrições no funil</h2>
-        <div className="grid grid-cols-4 gap-3">
-          {[
-            { v: 3, l: 'Triagem', c: '#9AADC0' },
-            { v: 2, l: 'Elaboração', c: '#C9A65B' },
-            { v: 1, l: 'Inscritos', c: '#33D8EE' },
-            { v: 1, l: 'Aprovados', c: '#38DEB2' },
-          ].map(({ v, l, c }) => (
-            <div key={l} className="text-center">
-              <div className="text-xl font-bold" style={{ color: c }}>{v}</div>
-              <div className="text-[10px] text-muted mt-1">{l}</div>
-              <div className="w-full h-1.5 rounded-pill bg-white/10 mt-2 overflow-hidden">
-                <div className="h-full" style={{ width: `${v * 20}%`, background: c }} />
-              </div>
-            </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-sm shrink-0">
+          {shortcuts.map(({ label, icon: Icon, color, to }) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => navigate(to)}
+              className="tap rounded-lg bg-deep-navy/85 backdrop-blur-xl border border-ivory/15 px-md py-sm flex flex-col items-center justify-center gap-xs text-center hover:-translate-y-0.5 transition-transform duration-card-hover"
+            >
+              <Icon size={16} style={{ color }} aria-hidden="true" />
+              <span className="font-label text-label-sm text-ivory">{label}</span>
+            </button>
           ))}
         </div>
-      </GlassCard>
+      </section>
 
-      <GlassCard>
-        <div className="flex items-center justify-between mb-3">
-          <span className="font-semibold text-sm">Completude do perfil</span>
-          <span className="text-sm font-bold" style={{ color: '#C9A65B' }}>68%</span>
+      <section className="flex flex-col gap-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md items-stretch">
+          {kpis.map(({ label, value, hint, icon: Icon, color, border, tint }) => (
+            <article key={label} className={`h-full rounded-lg bg-deep-navy/85 backdrop-blur-xl border ${border} p-md flex flex-col justify-between gap-xs shadow-lg`}>
+              <div className="flex items-center gap-sm">
+                <div className={`w-9 h-9 rounded-sm ${tint} border border-ivory/10 flex items-center justify-center shrink-0`} style={{ color }}>
+                  <Icon size={16} aria-hidden="true" />
+                </div>
+                <div className="font-headline text-headline-md text-ivory tabular-nums leading-none">{value}</div>
+              </div>
+              <div>
+                <div className="font-label text-label-md text-ivory">{label}</div>
+                <div className="font-body text-label-sm" style={{ color: label === 'Encerram em 7 dias' ? '#FF6384' : '#10D9A3' }}>{hint}</div>
+              </div>
+            </article>
+          ))}
         </div>
-        <div className="w-full h-2 rounded-pill bg-white/10 overflow-hidden">
-          <div className="h-full rounded-pill" style={{ width: '68%', background: 'linear-gradient(90deg,#C9A65B,#B792FF)' }} />
-        </div>
-        <p className="text-xs text-muted mt-3">Adicione evidências e projetos para aumentar seu Readiness. (Readiness ≠ Fit Score)</p>
-      </GlassCard>
+      </section>
 
-      <GlassCard>
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-card flex items-center justify-center shrink-0" style={{ background: 'linear-gradient(135deg,rgba(51,216,238,.25),rgba(183,146,255,.25))' }}>
-            <Bot size={28} style={{ color: '#33D8EE' }} aria-hidden="true" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="font-bold text-sm">Chiquitinho — Seu agente cultural inteligente</div>
-            <div className="text-xs text-muted mt-1">
-              Organize perfil, estruture projetos, analise editais, monte portfólio. (Modo demonstrativo — sem execução real de IA.)
+      <section className="grid grid-cols-1 xl:grid-cols-12 gap-md items-start">
+        <div className="xl:col-span-7 flex flex-col gap-md">
+          <article className="rounded-lg bg-deep-navy/85 backdrop-blur-xl border border-ivory/15 p-md shadow-xl flex flex-col gap-sm">
+            <header className="flex items-center justify-between gap-sm">
+              <div className="flex items-center gap-sm">
+                <Calendar size={16} className="text-gold-light shrink-0" aria-hidden="true" />
+                <h3 className="font-title text-title-md text-ivory">Próximos Eventos da Semana</h3>
+              </div>
+              <button type="button" onClick={() => navigate('/agenda')} className="tap px-md py-xs rounded-pill bg-dark-blue-surface border border-ivory/15 font-label text-label-sm text-ivory hover:border-gold/50 shrink-0">
+                Ver agenda →
+              </button>
+            </header>
+            <div className="flex flex-col gap-sm">
+              {upcoming.map((event) => (
+                <div key={event.id} className="rounded-btn bg-dark-blue-surface/85 border border-ivory/10 p-sm flex items-center justify-between gap-sm">
+                  <div className="flex items-center gap-sm min-w-0">
+                    <div className="w-11 h-12 rounded-sm bg-deep-navy border border-ivory/15 flex flex-col items-center justify-center shrink-0 tabular-nums">
+                      <span className="font-label text-label-sm text-secondary-text leading-none">{weekday(event.date)}</span>
+                      <span className="font-title text-title-md text-ivory leading-tight">{day(event.date)}</span>
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="font-label text-label-lg text-ivory truncate">{event.title}</h4>
+                      <div className="font-body text-label-sm text-secondary-text truncate">{event.location} · {event.time}</div>
+                    </div>
+                  </div>
+                  <span className={`shrink-0 px-md py-xs rounded-pill font-label text-label-sm ${statusTone[event.status]}`}>{event.status}</span>
+                </div>
+              ))}
+              {upcoming.length === 0 && <p className="font-body text-body-sm text-secondary-text py-lg text-center">Nenhum evento nesta sessão.</p>}
             </div>
-            <button type="button" className="tap mt-3 px-4 py-2 rounded-btn text-xs font-semibold" style={{ background: 'rgba(201,166,91,.18)', color: '#C9A65B' }}>
-              Conversar com Chiquitinho
-            </button>
-          </div>
+          </article>
+
+          <article className="relative rounded-lg overflow-hidden border border-gold/30 bg-dark-blue-surface shadow-xl min-h-36">
+            <img src={media.artist} alt="Artista brasileira com pintura cultural tradicional" className="w-full h-40 object-cover object-left" />
+            <div className="absolute inset-y-0 right-0 w-3/4 bg-gradient-to-l from-midnight via-deep-navy/90 to-transparent" />
+            <div className="absolute inset-y-0 right-0 p-lg flex flex-col justify-center items-start max-w-xs gap-xs">
+              <h3 className="font-editorial text-headline-md text-ivory">Sua trajetória em destaque.</h3>
+              <p className="font-body text-label-sm text-ivory/90 text-pretty">Organize seus eventos, projetos, editais e portfólio em um só lugar.</p>
+              <button type="button" onClick={() => navigate('/portfolio')} className="tap mt-xs inline-flex items-center gap-xs px-lg py-xs rounded-pill gold-gradient shadow-lg font-label text-label-md">
+                Gerar Portfólio Agora →
+              </button>
+            </div>
+          </article>
         </div>
-      </GlassCard>
+
+        <div className="xl:col-span-5 flex flex-col gap-md">
+          <article className="rounded-lg bg-deep-navy/85 backdrop-blur-xl border border-ivory/15 p-md shadow-xl flex flex-col gap-sm">
+            <header className="flex items-center justify-between gap-sm">
+              <div className="flex items-center gap-sm">
+                <BellRing size={16} className="text-gold-light shrink-0" aria-hidden="true" />
+                <h3 className="font-title text-title-md text-ivory">Prazos de Editais</h3>
+              </div>
+              <button type="button" onClick={() => navigate('/radar')} className="tap px-md py-xs rounded-pill bg-dark-blue-surface border border-ivory/15 font-label text-label-sm text-ivory hover:border-gold/50 shrink-0">
+                Ver todos →
+              </button>
+            </header>
+            <p className="font-body text-label-sm text-secondary-text">Exemplos ilustrativos (não são editais abertos).</p>
+            <div className="flex flex-col gap-sm">
+              {urgent.map((item, index) => (
+                <div key={item.id} className="rounded-btn bg-dark-blue-surface/85 border border-ivory/10 p-sm flex items-center justify-between gap-sm">
+                  <div className="flex items-center gap-sm min-w-0">
+                    <div className="w-10 h-10 rounded-sm bg-ivory text-midnight font-label text-label-sm flex items-center justify-center shrink-0">
+                      {index === 0 ? 'PNAB' : 'FCS'}
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="font-label text-label-md text-ivory truncate">{item.title}</h4>
+                      <p className="font-body text-label-sm text-secondary-text truncate">{item.org}</p>
+                    </div>
+                  </div>
+                  <span className="shrink-0 px-sm py-xs rounded-pill bg-coral/15 border border-coral/45 text-coral font-label text-label-sm">{item.deadlineDays} dias</span>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <article className="rounded-lg bg-deep-navy/85 backdrop-blur-xl border border-ivory/15 p-md shadow-xl flex flex-col gap-sm">
+            <header className="flex items-center gap-sm">
+              <FileCheck size={16} className="text-cyan shrink-0" aria-hidden="true" />
+              <h3 className="font-title text-title-md text-ivory">Status dos Projetos</h3>
+            </header>
+            <div className="flex flex-col gap-sm">
+              {APPLICATION_STAGES.map((stage) => {
+                const count = applications.filter((item) => item.stage === stage).length;
+                const color = stageColors[stage];
+                return (
+                  <div key={stage} className="flex items-center gap-sm">
+                    <span className="w-32 font-body text-label-sm text-ivory shrink-0">{stageLabels[stage]}</span>
+                    <div className="flex-1 h-2 rounded-pill bg-midnight overflow-hidden">
+                      <div className="h-full rounded-pill" style={{ width: `${Math.max(8, (count / totalApplications) * 100)}%`, background: color }} />
+                    </div>
+                    <span className="font-mono text-mono-sm text-ivory tabular-nums w-4 text-right">{count}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
   );
 }

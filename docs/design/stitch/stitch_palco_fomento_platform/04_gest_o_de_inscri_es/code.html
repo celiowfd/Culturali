@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Inscrições — Culturali Palco &amp; Fomento</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight': '#051321',
+        'deep-navy': '#0E1B2B',
+        'dark-blue-surface': '#091E32',
+        'culturali-gold': '#C9A65B',
+        'highlight-gold': '#F4C66D',
+        'ivory': '#F7F3E9',
+        'secondary-text': '#9AADC0',
+        'cyan-accent': '#00FFFF',
+        'electric-blue': '#3B82F6',
+        'violet-accent': '#8B5CF6',
+        'emerald-accent': '#10D9A3',
+        'alert-red': '#FF6384',
+        'dark-surface': '#051321',
+        'dark-on-surface': '#F7F3E9',
+        'dark-surface-container': '#0E1B2B',
+        'dark-on-surface-container': '#F7F3E9',
+        'dark-surface-container-high': '#091E32',
+        'dark-on-surface-container-high': '#F7F3E9',
+        'dark-primary': '#C9A65B',
+        'dark-on-primary': '#051321',
+        'dark-secondary': '#8B5CF6',
+        'dark-on-secondary': '#04101D',
+        'dark-tertiary': '#00FFFF',
+        'dark-on-tertiary': '#051321',
+        'dark-outline': '#9AADC0',
+        'dark-error': '#FF6384',
+        'dark-on-error': '#051321',
+        'dark-success': '#10D9A3',
+        'dark-on-success': '#051321',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'section': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'editorial-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'editorial-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '200ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons({ attrs: { 'stroke-width': '1.75' } }));</script>
+</head>
+<body class="bg-midnight text-ivory font-body antialiased selection:bg-culturali-gold selection:text-midnight">
+  <div class="min-h-[1024px] w-full bg-gradient-to-br from-midnight via-deep-navy to-dark-blue-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT SIDEBAR (Standard 3-Zone Shell) -->
+    <aside class="hidden lg:flex w-56 shrink-0 min-h-[1024px] bg-deep-navy/90 backdrop-blur-xl border-r border-ivory/10 p-md flex-col justify-between gap-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-md">
+        <!-- Brand -->
+        <div class="flex items-center gap-sm px-xs">
+          <div class="w-9 h-9 rounded-full bg-dark-blue-surface border border-culturali-gold/60 flex items-center justify-center text-highlight-gold shrink-0 shadow-md">
+            <svg viewBox="0 0 32 32" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 27V12l2-4 2 4v15M22 27V12l2-4 2 4v15M8 8V5.5M24 8V5.5M10 15h12M16 11v-3.5M14.5 9h3M10 27V17c2-2 4-2 6-3.5 2 1.5 4 1.5 6 3.5v10M4 27h24"></path>
+              <circle cx="16" cy="18.5" r="1.5"></circle>
+              <path d="M14 27v-4a2 2 0 0 1 4 0v4" fill="currentColor" fill-opacity="0.25"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-headline text-headline-sm text-ivory leading-none" data-design-text-token="headline-sm">Culturali</div>
+            <div class="font-body text-label-sm text-secondary-text mt-xs" data-design-text-token="label-sm">Onde a cultura acontece.</div>
+          </div>
+        </div>
+
+        <!-- Product Badge -->
+        <div class="rounded-md bg-dark-blue-surface/85 border border-culturali-gold/30 p-sm flex items-center gap-sm">
+          <div class="w-8 h-8 rounded-sm bg-culturali-gold/15 border border-culturali-gold/40 flex items-center justify-center text-highlight-gold shrink-0">
+            <i data-lucide="theater" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="font-label text-label-md text-highlight-gold leading-tight" data-design-text-token="label-md">Palco &amp; Fomento</div>
+            <div class="font-body text-label-sm text-secondary-text leading-tight" data-design-text-token="label-sm">Gestão cultural e editais</div>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Navegação principal" class="flex flex-col gap-xs">
+          <a href="../dashboard-desktop/DashboardDesktop.html" class="flex items-center gap-sm px-md py-sm rounded-full text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/70 transition-colors duration-state-change font-label text-label-md">
+            <i data-lucide="home" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../agenda-shows/AgendaShows.html" class="flex items-center gap-sm px-md py-sm rounded-full text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/70 transition-colors duration-state-change font-label text-label-md">
+            <i data-lucide="calendar-days" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Agenda &amp; Shows</span>
+          </a>
+          <a href="../radar-editais/RadarEditais.html" class="flex items-center gap-sm px-md py-sm rounded-full text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/70 transition-colors duration-state-change font-label text-label-md">
+            <i data-lucide="radar" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Radar de Editais</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-sm rounded-full bg-culturali-gold bg-gradient-to-r from-culturali-gold to-highlight-gold text-midnight font-label text-label-md shadow-md" aria-current="page">
+            <i data-lucide="kanban" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Gestão de Inscrições</span>
+          </a>
+          <a href="../gerador-portfolio/GeradorPortfolio.html" class="flex items-center gap-sm px-md py-sm rounded-full text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/70 transition-colors duration-state-change font-label text-label-md">
+            <i data-lucide="layers" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-md">Gerador de Portfólio</span>
+          </a>
+        </nav>
+
+        <div class="border-t border-ivory/10 my-xs"></div>
+
+        <!-- Secondary Navigation -->
+        <nav aria-label="Navegação secundária" class="flex flex-col gap-xs">
+          <a href="#" class="flex items-center gap-sm px-md py-xs rounded-DEFAULT text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/60 transition-colors duration-state-change font-body text-body-sm">
+            <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm">Meus Projetos</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-xs rounded-DEFAULT text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/60 transition-colors duration-state-change font-body text-body-sm">
+            <i data-lucide="image" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm">Acervo &amp; Evidências</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-xs rounded-DEFAULT text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/60 transition-colors duration-state-change font-body text-body-sm">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm">Contatos &amp; Parcerias</span>
+          </a>
+          <a href="#" class="flex items-center gap-sm px-md py-xs rounded-DEFAULT text-secondary-text hover:text-ivory hover:bg-dark-blue-surface/60 transition-colors duration-state-change font-body text-body-sm">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="body-sm">Relatórios &amp; Impacto</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Hermes Infrastructure Block -->
+      <div class="flex flex-col gap-sm">
+        <div class="rounded-md bg-dark-blue-surface border border-electric-blue/35 p-sm flex flex-col gap-xs shadow-lg">
+          <div class="flex items-center gap-sm">
+            <i data-lucide="infinity" class="w-4 h-4 text-cyan-accent shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-md text-ivory" data-design-text-token="label-md">Hermes Intelligence OS</span>
+          </div>
+          <p class="font-body text-label-sm text-secondary-text" data-design-text-token="label-sm">IA e automação cultural</p>
+        </div>
+        <div class="px-xs font-mono text-mono-sm text-secondary-text" data-design-text-token="mono-sm">v2.1.0 · CULTURALI</div>
+      </div>
+    </aside>
+
+    <!-- CENTER WORKSPACE -->
+    <main class="flex-1 min-w-0 p-lg flex flex-col gap-md">
+
+      <!-- Top Header with Standard Utility Controls -->
+      <header class="rounded-xl bg-deep-navy/85 backdrop-blur-xl border border-ivory/15 p-lg flex flex-wrap items-center justify-between gap-md shadow-xl">
+        <div>
+          <h1 class="font-headline text-headline-lg text-ivory" data-design-text-token="headline-lg">Gestão de Inscrições</h1>
+          <p class="font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">Da descoberta do edital à aprovação do seu projeto.</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <button type="button" aria-label="Buscar inscrições" class="w-9 h-9 rounded-full bg-midnight/75 border border-ivory/20 flex items-center justify-center text-ivory hover:border-culturali-gold/50">
+            <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+          <button type="button" aria-label="Notificações" class="relative w-9 h-9 rounded-full bg-midnight/75 border border-ivory/20 flex items-center justify-center text-ivory hover:border-culturali-gold/50">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="w-2 h-2 rounded-full bg-cyan-accent absolute top-2 right-2"></span>
+          </button>
+          <div class="flex items-center gap-sm pl-xs pr-md py-xs rounded-full bg-midnight/80 border border-ivory/20">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_Hg89Y46OVWZd9ldqdn1-_OHifTA9eHlFRk2Nibcn_oiaMnMNVrNKeIZQxMuBPe89cQ8a6VLz0a_AamVPqeSs8yWIT5bewm-2f88RwSq8bj1sUeE1FT5uH0GverwBOcQPT08QnlKAUIdGU4R7OZ95MD7MIyJ6t3Qv0Hy07Ycxxq3KsPujOGEy93MUWOqoMdcULc9w7y13-5dqm6iBuzk_goCK_5pHMCEtSouVMqhrNdSUt4w" alt="João Silva" class="w-7 h-7 rounded-full object-cover border border-culturali-gold/60">
+            <div class="text-left hidden sm:block">
+              <div class="font-label text-label-sm text-ivory leading-tight" data-design-text-token="label-sm">João Silva</div>
+              <div class="font-body text-label-sm text-secondary-text leading-tight" data-design-text-token="label-sm">Agente Cultural</div>
+            </div>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-secondary-text" aria-hidden="true"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Kanban 4 Columns -->
+      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-sm items-stretch">
+        <!-- Col 1 -->
+        <div class="rounded-md bg-deep-navy/85 backdrop-blur-xl border border-ivory/15 p-sm flex flex-col gap-sm">
+          <header class="flex items-center justify-between px-xs">
+            <div class="flex items-center gap-xs">
+              <i data-lucide="compass" class="w-4 h-4 text-secondary-text shrink-0" aria-hidden="true"></i>
+              <h2 class="font-label text-label-md text-ivory" data-design-text-token="label-md">Mapeados</h2>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-dark-blue-surface text-ivory font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+          </header>
+          <article class="rounded-DEFAULT bg-dark-blue-surface border border-ivory/15 p-sm flex flex-col gap-xs cursor-grab">
+            <span class="font-label text-label-sm text-highlight-gold" data-design-text-token="label-sm">Fundo Municipal</span>
+            <h3 class="font-label text-label-lg text-ivory" data-design-text-token="label-lg">Oficina Percussão</h3>
+            <div class="flex items-center justify-between font-body text-label-sm text-secondary-text">
+              <span data-design-text-token="label-sm">Docs: 2/6</span>
+              <span class="tabular-nums" data-design-text-token="label-sm">22 dias</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-midnight"><div class="h-full w-1/3 rounded-full bg-secondary-text"></div></div>
+          </article>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="rounded-md bg-deep-navy/85 backdrop-blur-xl border border-electric-blue/35 p-sm flex flex-col gap-sm">
+          <header class="flex items-center justify-between px-xs">
+            <div class="flex items-center gap-xs">
+              <i data-lucide="file-edit" class="w-4 h-4 text-electric-blue shrink-0" aria-hidden="true"></i>
+              <h2 class="font-label text-label-md text-ivory" data-design-text-token="label-md">Em Elaboração</h2>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-electric-blue/20 text-ivory font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+          </header>
+          <article class="rounded-DEFAULT bg-dark-blue-surface border border-electric-blue/40 p-sm flex flex-col gap-xs cursor-grab">
+            <span class="font-label text-label-sm text-cyan-accent" data-design-text-token="label-sm">PNAB 2026 · Demo</span>
+            <h3 class="font-label text-label-lg text-ivory" data-design-text-token="label-lg">Turnê Sons da Estrada</h3>
+            <div class="flex items-center justify-between font-body text-label-sm text-alert-red">
+              <span data-design-text-token="label-sm">Docs: 5/6</span>
+              <span class="tabular-nums" data-design-text-token="label-sm">3 dias</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-midnight"><div class="h-full w-5/6 rounded-full bg-electric-blue"></div></div>
+          </article>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="rounded-md bg-deep-navy/85 backdrop-blur-xl border border-violet-accent/35 p-sm flex flex-col gap-sm">
+          <header class="flex items-center justify-between px-xs">
+            <div class="flex items-center gap-xs">
+              <i data-lucide="send" class="w-4 h-4 text-violet-accent shrink-0" aria-hidden="true"></i>
+              <h2 class="font-label text-label-md text-ivory" data-design-text-token="label-md">Inscritos</h2>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-violet-accent/20 text-ivory font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+          </header>
+          <article class="rounded-DEFAULT bg-dark-blue-surface border border-violet-accent/35 p-sm flex flex-col gap-xs cursor-grab">
+            <span class="font-label text-label-sm text-ivory" data-design-text-token="label-sm">SECULT-MG · Demo</span>
+            <h3 class="font-label text-label-lg text-ivory" data-design-text-token="label-lg">Circuito Viola &amp; Raiz</h3>
+            <div class="flex items-center justify-between font-body text-label-sm text-secondary-text">
+              <span data-design-text-token="label-sm">#MG-4021</span>
+              <span data-design-text-token="label-sm">Em análise</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-midnight"><div class="h-full w-full rounded-full bg-violet-accent"></div></div>
+          </article>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="rounded-md bg-deep-navy/85 backdrop-blur-xl border border-emerald-accent/35 p-sm flex flex-col gap-sm">
+          <header class="flex items-center justify-between px-xs">
+            <div class="flex items-center gap-xs">
+              <i data-lucide="award" class="w-4 h-4 text-emerald-accent shrink-0" aria-hidden="true"></i>
+              <h2 class="font-label text-label-md text-ivory" data-design-text-token="label-md">Aprovados</h2>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-emerald-accent/20 text-emerald-accent font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+          </header>
+          <article class="rounded-DEFAULT bg-dark-blue-surface border border-emerald-accent/35 p-sm flex flex-col gap-xs cursor-grab">
+            <span class="font-label text-label-sm text-emerald-accent" data-design-text-token="label-sm">Mostra Regional</span>
+            <h3 class="font-label text-label-lg text-ivory" data-design-text-token="label-lg">Samba de Roda</h3>
+            <div class="flex items-center justify-between font-body text-label-sm text-highlight-gold">
+              <span data-design-text-token="label-sm">Prestação</span>
+              <span data-design-text-token="label-sm">60%</span>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-midnight"><div class="h-full w-3/5 rounded-full bg-emerald-accent"></div></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bottom Split: Chiquitinho Análise de Aderência + Document Checklist -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-md items-start">
+        <article class="xl:col-span-7 rounded-md bg-deep-navy/85 backdrop-blur-xl border border-violet-accent/35 p-md shadow-xl flex flex-col gap-sm">
+          <header class="flex flex-wrap items-center justify-between gap-sm">
+            <div>
+              <h2 class="font-title text-title-md text-ivory" data-design-text-token="title-md">Análise de Aderência ao Edital</h2>
+              <p class="font-body text-label-sm text-secondary-text" data-design-text-token="label-sm">Compare o edital com seu perfil antes do envio.</p>
+            </div>
+            <button type="button" class="px-md py-xs rounded-full bg-cyan-accent bg-gradient-to-r from-cyan-accent to-electric-blue text-dark-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+              Analisar com Chiquitinho
+            </button>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-ivory" data-design-text-token="label-sm">Texto do edital</span>
+              <textarea rows="2" class="rounded-DEFAULT bg-dark-blue-surface border border-ivory/15 p-sm text-body-sm text-ivory focus:border-culturali-gold">Fomento à circulação de shows musicais autorais em teatros e praças...</textarea>
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-ivory" data-design-text-token="label-sm">Perfil do artista/projeto</span>
+              <textarea rows="2" class="rounded-DEFAULT bg-dark-blue-surface border border-ivory/15 p-sm text-body-sm text-ivory focus:border-culturali-gold">João Silva (MEI · Oliveira/MG), 8 anos de trajetória musical...</textarea>
+            </label>
+          </div>
+
+          <div class="rounded-DEFAULT bg-dark-blue-surface border border-cyan-accent/30 p-sm flex items-center gap-md">
+            <div class="w-16 h-16 rounded-full bg-cyan-accent/15 border-2 border-cyan-accent shrink-0 flex flex-col items-center justify-center">
+              <span class="font-headline text-headline-sm text-ivory tabular-nums leading-none" data-design-text-token="headline-sm">86%</span>
+              <span class="font-label text-label-sm text-cyan-accent" data-design-text-token="label-sm">Fit</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="font-label text-label-md text-ivory" data-design-text-token="label-md">Alta aderência temática (estimativa)</div>
+              <p class="font-body text-label-sm text-secondary-text" data-design-text-token="label-sm">
+                Portfólio compatível. Falta anexar planilha orçamentária. Não garante elegibilidade; revise o edital oficial.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="xl:col-span-5 rounded-md bg-deep-navy/85 backdrop-blur-xl border border-ivory/15 p-md shadow-xl flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-ivory" data-design-text-token="title-md">Checklist — Sons da Estrada</h2>
+            <span class="font-mono text-mono-sm text-highlight-gold tabular-nums" data-design-text-token="mono-sm">5/6</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label class="flex items-center justify-between p-sm rounded-sm bg-dark-blue-surface border border-ivory/10">
+              <span class="flex items-center gap-sm font-body text-label-sm text-ivory"><input type="checkbox" checked class="rounded bg-midnight border-ivory/25 text-emerald-accent"><span data-design-text-token="label-sm">Certidões Negativas (CND)</span></span>
+              <span class="font-label text-label-sm text-emerald-accent" data-design-text-token="label-sm">Pronto</span>
+            </label>
+            <label class="flex items-center justify-between p-sm rounded-sm bg-dark-blue-surface border border-ivory/10">
+              <span class="flex items-center gap-sm font-body text-label-sm text-ivory"><input type="checkbox" checked class="rounded bg-midnight border-ivory/25 text-emerald-accent"><span data-design-text-token="label-sm">Currículo &amp; Portfólio</span></span>
+              <span class="font-label text-label-sm text-emerald-accent" data-design-text-token="label-sm">Pronto</span>
+            </label>
+            <label class="flex items-center justify-between p-sm rounded-sm bg-dark-blue-surface border border-alert-red/30">
+              <span class="flex items-center gap-sm font-body text-label-sm text-ivory"><input type="checkbox" class="rounded bg-midnight border-ivory/25 text-emerald-accent"><span data-design-text-token="label-sm">Planilha Orçamentária</span></span>
+              <span class="font-label text-label-sm text-alert-red" data-design-text-token="label-sm">Pendente</span>
+            </label>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- RIGHT CONTEXTUAL AI PANEL (CHIQUITINHO — Standard 3-Zone Shell) -->
+    <aside class="hidden lg:flex w-60 shrink-0 min-h-[1024px] bg-deep-navy/85 backdrop-blur-xl border-l border-ivory/10 p-md flex-col justify-between gap-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-md">
+        <div class="rounded-lg bg-gradient-to-b from-violet-accent/25 via-dark-blue-surface to-deep-navy border border-violet-accent/40 p-md text-center flex flex-col items-center gap-sm shadow-xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAP6wydVAmyYXpgOsa1RmFujd_RdUKJUmw4hVA2N9Fii73ZfBFQYCMxUh_4z8jq1sA8pkZE8yUNGo-5KDP0Qv4NaxtMmnc4R-mY_AQa9TFqMu64GYK8s9mjUMWU-vDGqrsGZMAfz2T6xDyQfAa-U3lBGgYFxqKhAI9EQAT_-1p4UR6_f9Z5AuMaP9-BJEnVjOHGYkGv5yBWEcQVugWr6ODlWhDFIzzUUTGKC3lu3QZ7Lfl58WIBOzKSOp730g" alt="Chiquitinho, agente cultural inteligente" class="w-28 h-28 rounded-xl object-cover border border-cyan-accent/45 shadow-lg">
+          <div>
+            <h2 class="font-headline text-headline-sm text-ivory" data-design-text-token="headline-sm">Chiquitinho</h2>
+            <p class="font-body text-label-sm text-secondary-text" data-design-text-token="label-sm">Seu agente cultural inteligente</p>
+          </div>
+        </div>
+
+        <div class="rounded-md bg-dark-blue-surface/85 border border-ivory/10 p-md flex flex-col gap-xs">
+          <p class="font-label text-label-md text-ivory" data-design-text-token="label-md">Posso ajudar nas inscrições:</p>
+          <ul class="flex flex-col gap-xs font-body text-label-sm text-ivory/90">
+            <li class="flex items-center gap-sm"><span class="w-1.5 h-1.5 rounded-full bg-cyan-accent shrink-0"></span><span data-design-text-token="label-sm">Revisar justificativa</span></li>
+            <li class="flex items-center gap-sm"><span class="w-1.5 h-1.5 rounded-full bg-cyan-accent shrink-0"></span><span data-design-text-token="label-sm">Checar documentos</span></li>
+            <li class="flex items-center gap-sm"><span class="w-1.5 h-1.5 rounded-full bg-cyan-accent shrink-0"></span><span data-design-text-token="label-sm">Simular Fit Score</span></li>
+            <li class="flex items-center gap-sm"><span class="w-1.5 h-1.5 rounded-full bg-cyan-accent shrink-0"></span><span data-design-text-token="label-sm">Alertar prazos críticos</span></li>
+          </ul>
+        </div>
+
+        <button type="button" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded-full bg-cyan-accent bg-gradient-to-r from-cyan-accent to-electric-blue text-dark-on-secondary font-label text-label-md shadow-lg">
+          <i data-lucide="sparkles" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Falar com Chiquitinho</span>
+        </button>
+
+        <div class="rounded-md bg-dark-blue-surface/85 border border-culturali-gold/30 p-md flex flex-col gap-xs">
+          <div class="flex items-center gap-sm">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-highlight-gold shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-md text-highlight-gold" data-design-text-token="label-md">Dica do dia</span>
+          </div>
+          <p class="font-body text-label-sm text-secondary-text text-pretty" data-design-text-token="label-sm">
+            Falta apenas a planilha orçamentária para concluir sua inscrição no edital ilustrativo PNAB 2026.
+          </p>
+        </div>
+      </div>
+
+      <div class="h-1 w-full rounded-full bg-gradient-to-r from-cyan-accent/50 via-violet-accent/50 to-culturali-gold/50"></div>
+    </aside>
+
+  </div>
+
+
+</body></html>
