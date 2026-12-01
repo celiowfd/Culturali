@@ -16,6 +16,8 @@ Prompt Master v6.0 §7 e Palco & Fomento §12 definem Firebase Authentication co
 - RBAC + ABAC no backend, nunca apenas no frontend.
 - Nenhum papel privilegiado concedido automaticamente.
 - E-mail não é identificador primário confiável.
+- Configuração de cliente com prefixo `VITE_*` é pública por design; a API Web Key do Firebase pode seguir esse caminho, mas service account e segredos de servidor devem permanecer apenas no BFF.
+- A inicialização do BFF deve rejeitar qualquer service account exposta em variável `VITE_*` ou default inseguro conhecido.
 - Gov.br avaliado futuramente (não implementado agora).
 
 ## Consequências

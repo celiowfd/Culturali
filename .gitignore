@@ -28,3 +28,7 @@ Thumbs.db
 
 # Docker
 docker-compose.override.yml
+
+# Auditoria de segurança (ambiente isolado e rasterização de verificação)
+docs/security-audit/.venv/
+docs/security-audit/verificacao/

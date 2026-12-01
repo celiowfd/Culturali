@@ -317,7 +317,7 @@ Sequência obrigatória (Prompt Master §1 e §37), respeitando Human Gates:
 | Repositório Culturali | n/a | local (E:\GITHUB\Culturali) | UNKNOWN | `git status` (0 commits, 0 arquivos) | 2026-11-26 | Inspeção manual | Sem código | Remote vazio |
 | Frontend | n/a | n/a | UNKNOWN | Ausência de arquivos | 2026-11-26 | n/a | n/a | Não existe |
 | Backend / BFF | n/a | n/a | UNKNOWN | Ausência de arquivos | 2026-11-26 | n/a | n/a | Não existe |
-| PostgreSQL | 16.16 | local (container `culturali-postgres`) | ACTIVE (dev) | `docker exec ... psql SELECT version()` → PostgreSQL 16.16 | 2026-11-26 | Comando de verificação | OK | Apenas ambiente de desenvolvimento local; não é produção; credenciais de dev (`culturali`/`culturali_dev_pass`); não expor publicamente |
+| PostgreSQL | 16.16 | local (container `culturali-postgres`) | ACTIVE (dev) | `docker exec ... psql SELECT version()` → PostgreSQL 16.16 | 2026-11-26 | Comando de verificação | OK | Apenas ambiente de desenvolvimento local; não é produção; credencial de dev deve ficar em `.env` local e ser rotacionada fora do repositório |
 | Docker | 29.9.3 | local | HEALTHY | `docker ps` OK; container `culturali-postgres` Up | 2026-11-26 | `docker ps -a` | OK | Daemon ativo; ambiente de desenvolvimento |
 | Firebase Auth | n/a | n/a | UNKNOWN | Sem configuração | 2026-11-26 | n/a | n/a | Não configurado |
 | Node.js | v26.13.1 | local | HEALTHY | `node --version` | 2026-11-26 | Comando | OK | — |

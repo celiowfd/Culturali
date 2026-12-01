@@ -20,6 +20,12 @@
   --red: #FF6384;
   --border-glass-dark: rgba(170, 217, 244, 0.14);
   --border-glass-light: rgba(22, 45, 67, 0.13);
+  /* Identidade institucional do Website público (ADR-0010). */
+  --brand-navy: #0e1b2b;
+  --brand-gold: #c9a65b;
+  --brand-ivory: #f7f3e9;
+  --brand-editorial-gray: #6b6b6b;
+  --brand-olive: #a7a08a;
 }
 
 html,
@@ -106,6 +112,72 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@layer components {
+  .public-wrap {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
+  }
+
+  .public-section {
+    @apply py-14 sm:py-20;
+  }
+
+  .public-section-soft {
+    @apply border-y border-ivory/5 bg-white/[0.025];
+  }
+
+  .public-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light;
+  }
+
+  .public-title {
+    @apply font-editorial text-3xl leading-[1.1] text-ivory sm:text-4xl lg:text-5xl;
+  }
+
+  .public-card {
+    @apply rounded-card border border-ivory/10 bg-deep-navy/70 backdrop-blur-xl;
+  }
+
+  .public-btn {
+    @apply inline-flex items-center justify-center gap-xs rounded-btn border border-ivory/15 px-md py-sm text-sm font-semibold text-ivory transition-transform duration-150 hover:border-gold/40;
+  }
+
+  .public-btn:active {
+    transform: scale(0.97);
+  }
+
+  .public-btn-gold {
+    @apply border-transparent text-midnight;
+    background: linear-gradient(90deg, #c9a65b, #f4c66d);
+  }
+
+  .public-input {
+    @apply w-full rounded-input border border-ivory/15 bg-midnight/70 px-sm py-sm text-sm text-ivory placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-gold/50;
+  }
+
+  .public-chip {
+    @apply inline-flex items-center rounded-pill border border-gold/30 bg-gold/10 px-sm py-xs text-[10px] font-semibold text-gold-light;
+  }
+}
+
+/* Escopo tipográfico institucional: não altera o Design System operacional (ADR-0004). */
+.public-wrap {
+  font-family: 'Montserrat', system-ui, sans-serif;
+}
+
+.public-wrap .font-editorial,
+.public-wrap .public-title {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.public-wrap .font-headline,
+.public-wrap .font-display {
+  font-family: 'Montserrat Alternates', 'Montserrat', sans-serif;
+}
+
+.public-wrap .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 .pt-safe {

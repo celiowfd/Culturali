@@ -2,12 +2,12 @@ import { NavLink } from 'react-router-dom';
 import { BriefcaseBusiness, CalendarDays, KanbanSquare, LayoutDashboard, Radar, Route } from 'lucide-react';
 
 const items = [
-  { to: '/jornada', label: 'Jornada', icon: Route },
-  { to: '/', label: 'Painel', icon: LayoutDashboard, end: true },
-  { to: '/agenda', label: 'Agenda', icon: CalendarDays },
-  { to: '/radar', label: 'Radar', icon: Radar },
-  { to: '/inscricoes', label: 'Inscrições', icon: KanbanSquare },
-  { to: '/portfolio', label: 'Portfólio', icon: BriefcaseBusiness },
+  { to: '/app/jornada', label: 'Jornada', icon: Route },
+  { to: '/app', label: 'Painel', icon: LayoutDashboard, end: true },
+  { to: '/app/agenda', label: 'Agenda', icon: CalendarDays },
+  { to: '/app/radar', label: 'Radar', icon: Radar },
+  { to: '/app/inscricoes', label: 'Inscrições', icon: KanbanSquare },
+  { to: '/app/portfolio', label: 'Portfólio', icon: BriefcaseBusiness },
 ];
 
 export function MobileTabBar() {

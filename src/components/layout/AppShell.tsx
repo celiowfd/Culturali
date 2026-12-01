@@ -1,20 +1,23 @@
+import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { useWorkspace } from '@/app/providers';
 import { Toast } from '@/components/ui/Toast';
+import { ChiquitinhoAssistant } from '@/modules/ai/ChiquitinhoAssistant';
 import { ContextPanel } from './ContextPanel';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { MobileTabBar } from './MobileTabBar';
 
 const panelTips: Record<string, string> = {
-  '/': 'Um edital ilustrativo de circulação musical está no radar. Quer analisar a aderência do seu último show?',
-  '/inscricoes': 'Falta apenas a planilha orçamentária para concluir sua inscrição no edital ilustrativo PNAB 2026.',
+  '/app': 'Um edital ilustrativo de circulação musical está no radar. Quer analisar a aderência do seu último show?',
+  '/app/inscricoes': 'Falta apenas a planilha orçamentária para concluir sua inscrição no edital ilustrativo PNAB 2026.',
 };
 
 export function AppShell() {
   const { toast, dismissToast } = useWorkspace();
   const { pathname } = useLocation();
   const tip = panelTips[pathname];
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   return (
     <div className="relative z-10 h-full flex overflow-hidden">
@@ -26,7 +29,12 @@ export function AppShell() {
         </main>
         <MobileTabBar />
       </div>
-      {tip ? <ContextPanel tip={tip} /> : null}
+      {tip ? <ContextPanel tip={tip} onOpenAssistant={() => setAssistantOpen(true)} /> : null}
+      <ChiquitinhoAssistant
+        open={assistantOpen}
+        onOpen={() => setAssistantOpen(true)}
+        onClose={() => setAssistantOpen(false)}
+      />
       <Toast message={toast} onDismiss={dismissToast} />
     </div>
   );

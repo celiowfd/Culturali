@@ -5,19 +5,27 @@ import {
   FolderKanban,
   Home,
   Image,
-  Infinity as InfinityIcon,
   Layers,
+  LayoutGrid,
+  LockKeyhole,
+  PenTool,
   Radar,
+  ScrollText,
+  ShieldCheck,
   SquareKanban,
   Users,
 } from 'lucide-react';
+import { media } from '@/lib/media';
+import { useDemoAuth } from '@/app/demo-auth';
 
 const primaryItems = [
-  { to: '/', label: 'Dashboard', icon: Home, end: true },
-  { to: '/agenda', label: 'Agenda & Shows', icon: CalendarDays },
-  { to: '/radar', label: 'Radar de Editais', icon: Radar },
-  { to: '/inscricoes', label: 'Inscrições', icon: SquareKanban },
-  { to: '/portfolio', label: 'Portfólio', icon: Layers },
+  { to: '/app', label: 'Dashboard', icon: Home, end: true },
+  { to: '/app/agenda', label: 'Agenda & Shows', icon: CalendarDays },
+  { to: '/app/radar', label: 'Radar de Editais', icon: Radar },
+  { to: '/app/inscricoes', label: 'Inscrições', icon: SquareKanban },
+  { to: '/app/portfolio', label: 'Portfólio', icon: Layers },
+  { to: '/app/admin/cms', label: 'Admin / CMS', icon: LayoutGrid },
+  { to: '/app/studio', label: 'Editor visual', icon: PenTool },
 ];
 
 const secondaryItems = [
@@ -25,6 +33,11 @@ const secondaryItems = [
   { label: 'Acervo & Evidências', icon: Image },
   { label: 'Contatos & Parcerias', icon: Users },
   { label: 'Relatórios & Impacto', icon: ChartNoAxesColumnIncreasing },
+];
+
+const securityItems = [
+  { to: '/app/admin/auditoria', label: 'Auditoria', icon: ScrollText },
+  { to: '/app/admin/cofre', label: 'Cofre de segredos', icon: LockKeyhole },
 ];
 
 function BrandMark() {
@@ -38,6 +51,9 @@ function BrandMark() {
 }
 
 export function Sidebar() {
+  const { session } = useDemoAuth();
+  const isAdminMaster = session?.user.role === 'SUPER_ADMIN' || session?.user.role === 'ADMIN';
+
   return (
     <aside className="desktop-only w-56 shrink-0 glass-strong flex flex-col justify-between gap-lg p-md" aria-label="Navegação principal">
       <div className="flex flex-col gap-md">
@@ -93,15 +109,57 @@ export function Sidebar() {
             </button>
           ))}
         </nav>
+
+        {isAdminMaster ? (
+          <>
+            <div className="border-t border-gold/20 my-xs" />
+            <div className="px-md flex items-center gap-xs text-gold-light">
+              <ShieldCheck size={13} aria-hidden="true" />
+              <span className="font-label text-[10px] font-semibold uppercase tracking-[0.14em]">
+                Admin master
+              </span>
+            </div>
+            <nav className="flex flex-col gap-1" aria-label="Segurança do Admin master">
+              {securityItems.map(({ to, label, icon: Icon }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  className={({ isActive }) =>
+                    `flex items-center gap-sm px-md py-xs rounded-sm text-left transition-colors ${
+                      isActive
+                        ? 'bg-gold/15 text-gold-light border border-gold/30'
+                        : 'text-muted hover:text-ivory hover:bg-surface/60 border border-transparent'
+                    }`
+                  }
+                >
+                  <Icon size={15} className="shrink-0" aria-hidden="true" />
+                  <span className="font-body text-[11px]">{label}</span>
+                </NavLink>
+              ))}
+            </nav>
+          </>
+        ) : null}
       </div>
 
       <div className="flex flex-col gap-md">
-        <div className="rounded-lg bg-surface border border-electric/35 p-sm flex flex-col gap-xs shadow-lg">
+        <div className="rounded-lg bg-surface border border-cyan/35 p-sm flex flex-col gap-xs shadow-lg">
           <div className="flex items-center gap-sm">
-            <InfinityIcon size={16} className="text-cyan shrink-0" aria-hidden="true" />
-            <span className="font-label text-[11px] font-semibold text-ivory">Hermes Intelligence OS</span>
+            <span className="relative shrink-0">
+              <img
+                src={media.chiquitinho}
+                alt="Avatar do Chiquitinho"
+                className="h-9 w-9 rounded-full object-cover border border-cyan/40"
+              />
+              <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-surface bg-gold-light" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <span className="block font-label text-[11px] font-semibold text-ivory">Chiquitinho</span>
+              <p className="font-body text-[10px] text-muted">Atendimento cultural</p>
+            </div>
           </div>
-          <p className="font-body text-[10px] text-muted">IA e automação cultural</p>
+          <p className="font-body text-[10px] leading-snug text-muted">
+            Assistente demonstrativo · envie documentos para análise
+          </p>
         </div>
         <div className="px-xs font-mono text-[10px] text-muted">v2.1.0 · CULTURALI</div>
       </div>

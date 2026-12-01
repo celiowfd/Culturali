@@ -1,15 +1,13 @@
 import { Lightbulb, Sparkles } from 'lucide-react';
-import { useWorkspace } from '@/app/providers';
 import { media } from '@/lib/media';
+import { QUICK_SUGGESTIONS } from '@/modules/ai/agent';
 
 interface ContextPanelProps {
   tip: string;
+  onOpenAssistant: () => void;
 }
 
-const helps = ['Analisar um edital', 'Organizar sua agenda', 'Estruturar um projeto', 'Melhorar seu portfólio', 'Encontrar oportunidades'];
-
-export function ContextPanel({ tip }: ContextPanelProps) {
-  const { notify } = useWorkspace();
+export function ContextPanel({ tip, onOpenAssistant }: ContextPanelProps) {
 
   return (
     <aside className="hidden xl:flex w-60 shrink-0 glass-strong flex-col justify-between gap-md p-md" aria-label="Assistente Chiquitinho">
@@ -25,7 +23,7 @@ export function ContextPanel({ tip }: ContextPanelProps) {
         <div className="rounded-lg bg-dark-blue-surface/85 border border-ivory/10 p-md flex flex-col gap-xs">
           <p className="font-label text-label-md text-ivory">Olá, João! Posso ajudar:</p>
           <ul className="flex flex-col gap-xs font-body text-label-sm text-ivory/90">
-            {helps.map((item) => (
+            {QUICK_SUGGESTIONS.map((item) => (
               <li key={item} className="flex items-center gap-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan shrink-0" />
                 <span>{item}</span>
@@ -36,7 +34,7 @@ export function ContextPanel({ tip }: ContextPanelProps) {
 
         <button
           type="button"
-          onClick={() => notify('Chiquitinho está em modo demonstrativo — sem IA real.')}
+          onClick={onOpenAssistant}
           className="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded-pill cyan-gradient font-label text-label-md shadow-lg tap"
         >
           <Sparkles size={16} aria-hidden="true" />

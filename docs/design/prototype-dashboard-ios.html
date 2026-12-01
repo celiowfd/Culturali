@@ -2,12 +2,13 @@
 <html lang="pt-BR" class="h-full dark">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
   <meta name="theme-color" content="#051321" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>CULTURALI — Palco & Fomento (Protótipo iOS Glass)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" integrity="sha384-igm5BeiBt36UU4gqwWS7imYmelpTsZlQ45FZf+XBn9MuJbn4nQr7yx1yFydocC/K" crossorigin="anonymous"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -21,7 +22,7 @@
       },
     };
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.82.0/dist/umd/lucide.js" integrity="sha384-33pN5JqzLn2cfKvK6X39UTz27NaOZAG4QIbhF34IuxC+QdNJCKoSVCeCVsCylilg" crossorigin="anonymous"></script>
   <style>
     :root {
       --culturali-navy: #0E1B2B;
@@ -422,7 +423,7 @@
   </div>
 
   <!-- Bottom sheet (secondary actions) -->
-  <div id="sheetBackdrop" class="sheet-backdrop fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none" onclick="closeSheet()"></div>
+  <div id="sheetBackdrop" class="sheet-backdrop fixed inset-0 bg-black/50 z-50 opacity-0 pointer-events-none"></div>
   <div id="sheet" class="sheet closed fixed bottom-0 left-0 right-0 z-50 glass-strong rounded-modal px-5 pt-3 pb-safe" style="border-bottom-left-radius:0;border-bottom-right-radius:0">
     <div class="w-10 h-1.5 rounded-full bg-white/30 mx-auto mb-4"></div>
     <h3 class="font-bold text-lg mb-4">Ações rápidas</h3>
@@ -440,7 +441,7 @@
         <span class="font-medium text-sm">Compartilhar portfólio</span>
       </button>
     </div>
-    <button onclick="closeSheet()" class="tap w-full py-3 rounded-pill glass font-semibold text-sm mb-2">Fechar</button>
+    <button id="sheetClose" class="tap w-full py-3 rounded-pill glass font-semibold text-sm mb-2">Fechar</button>
   </div>
 
   <script>
@@ -463,6 +464,8 @@
       b.classList.add('opacity-0','pointer-events-none');
       b.classList.remove('opacity-100');
     }
+    document.getElementById('sheetBackdrop').addEventListener('click', closeSheet);
+    document.getElementById('sheetClose').addEventListener('click', closeSheet);
   </script>
 </body>
 </html>

@@ -15,4 +15,11 @@ export const media = {
     'https://lh3.googleusercontent.com/aida/ALJJyrA_Hg89Y46OVWZd9ldqdn1-_OHifTA9eHlFRk2Nibcn_oiaMnMNVrNKeIZQxMuBPe89cQ8a6VLz0a_AamVPqeSs8yWIT5bewm-2f88RwSq8bj1sUeE1FT5uH0GverwBOcQPT08QnlKAUIdGU4R7OZ95MD7MIyJ6t3Qv0Hy07Ycxxq3KsPujOGEy93MUWOqoMdcULc9w7y13-5dqm6iBuzk_goCK_5pHMCEtSouVMqhrNdSUt4w',
   chiquitinho:
     'https://lh3.googleusercontent.com/aida/ALJJyrAP6wydVAmyYXpgOsa1RmFujd_RdUKJUmw4hVA2N9Fii73ZfBFQYCMxUh_4z8jq1sA8pkZE8yUNGo-5KDP0Qv4NaxtMmnc4R-mY_AQa9TFqMu64GYK8s9mjUMWU-vDGqrsGZMAfz2T6xDyQfAa-U3lBGgYFxqKhAI9EQAT_-1p4UR6_f9Z5AuMaP9-BJEnVjOHGYkGv5yBWEcQVugWr6ODlWhDFIzzUUTGKC3lu3QZ7Lfl58WIBOzKSOp730g',
+  // Derivados do hotsite aprovado (ADR-0010). Assets locais, sem dependência de rede.
+  culturaPessoas: '/assets/brand/cultura-pessoas.webp',
+  patrimonio: '/assets/brand/patrimonio-banner.webp',
+  previewEcosystem: '/assets/brand/preview-ecossistema.webp',
+  previewPalco: '/assets/brand/preview-palco-fomento.webp',
+  marcaClara: '/assets/brand/culturali-marca-clara.webp',
+  simbolo: '/assets/brand/simbolo-patrimonial-referencia.png',
 } as const;

@@ -13,6 +13,11 @@ export default {
         label: ['"Plus Jakarta Sans"', 'sans-serif'],
         editorial: ['"Playfair Display"', 'serif'],
         mono: ['"Red Hat Mono"', 'monospace'],
+        // Identidade institucional (ADR-0010). Aplicada ao Website público; o dashboard mantém ADR-0004.
+        brandSans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+        brandDisplay: ['"Montserrat Alternates"', '"Montserrat"', 'sans-serif'],
+        brandEditorial: ['"Cinzel"', 'Georgia', 'serif'],
+        brandMono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       fontSize: {
         'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],

@@ -1,0 +1,4 @@
+# Protótipo demonstrativo: ainda não há política de SEO aprovada (ADR-0005).
+# Remover ou substituir por política oficial somente após ADR de renderização pública/SEO.
+User-agent: *
+Disallow: /

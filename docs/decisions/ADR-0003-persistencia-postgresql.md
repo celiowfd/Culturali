@@ -12,7 +12,7 @@ P1-A (Prompt Master v6.0 §8) exige PostgreSQL real, schema, migrations, seeds, 
 
 - Banco de dados relacional principal: **PostgreSQL 16**.
 - Ambiente de desenvolvimento: container Docker `culturali-postgres` (porta 5432), volume `culturali_pgdata`.
-- Credenciais de dev: usuário `culturali`, senha `culturali_dev_pass`, db `culturali` (NÃO são credenciais de produção; não commitar; usar `.env`).
+- Credenciais de dev: usuário `culturali`, db `culturali`. A senha deve ser definida apenas em `.env` local (ignorado pelo Git) e rotacionada fora do repositório; nenhum valor real é versionado.
 - ORM/query builder: a definir (Prisma ou Drizzle) via ADR separado quando o backend for bootstrapado.
 - Migrations versionadas; seeds sintéticos idempotentes.
 - pgvector apenas quando houver necessidade real de embeddings/RAG.
@@ -20,7 +20,7 @@ P1-A (Prompt Master v6.0 §8) exige PostgreSQL real, schema, migrations, seeds, 
 ## Consequências
 
 - Positivas: PostgreSQL real ativo e verificado; volume persistente; portabilidade via Docker.
-- Negativas: Docker daemon deve estar ativo; credenciais de dev não seguras para produção (documentado).
+- Negativas: Docker daemon deve estar ativo; credenciais de dev não devem ser reutilizadas em produção e precisam ser rotacionadas manualmente pelo responsável do ambiente.
 
 ## Verificação
 
