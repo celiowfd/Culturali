@@ -257,3 +257,21 @@ Backend valida cada aÃ§Ã£o; segregaÃ§Ã£o de funÃ§Ãµes impede que o autor aprove 
 ## 18. SÃ­ntese operacional
 
 O repositÃ³rio tem **UI fake do Chiquitinho**, **heurÃ­stica determinÃ­stica local** e **contratos TypeScript declarados**. Hermes Intelligence OS, serviÃ§os de IA, Evidence Vault funcional e curadoria executÃ¡vel **nÃ£o existem**. Nenhum destes deve ser descrito como integrado, operacional ou em produÃ§Ã£o sem evidÃªncia especÃ­fica.
+
+---
+
+## Adendo 01/12/2026 — Atendimento Chiquitinho (demo local)
+
+**Estado:** IMPLEMENTADO LOCALMENTE / TESTADO (unitário) / BROWSER_VERIFIED parcial não registrado.
+
+| Item | Estado | Evidência |
+|---|---|---|
+| Upload JPG/PNG/PDF, máx. 10MB | Implementado | src/modules/ai/uploads.ts, uploads.test.ts, UI em ChiquitinhoAssistant.tsx |
+| Repositório temporário local, retenção 10 dias | Implementado (demo) | src/modules/ai/temporary-repository.ts (IndexedDB), limpeza purgeExpiredDocuments na abertura |
+| Exibição de anexos no chat | Implementado | ChiquitinhoAssistant.tsx |
+| Exportação PDF com carimbo "Produzido por culturali.org" | Implementado (demo visual) | src/modules/ai/analysis-pdf.ts, nalysis-pdf.test.ts |
+| Assinatura ICP-Brasil / criptográfica real | **BLOCKED** | Sem certificado/chaves/BFF/política aprovada |
+| Upload/armazenamento server-side com retenção garantida | **BLOCKED** | Sem BFF/storage/auth/RLS |
+| Leitura/OCR/IA real de documentos | **NOT_CONNECTED** | Sem modelo/serviço autorizado |
+
+A exportação PDF inclui aviso explícito: assinatura demonstrativa, sem validade jurídica. O repositório temporário é local ao navegador; não é garantia de armazenamento em servidor.

@@ -25,7 +25,6 @@ import {
   VAULT_CATEGORY_LABELS,
   VaultError,
   vaultRepository,
-  type VaultCategory,
   type VaultDescription,
   type VaultSecretMetadata,
   type VaultSecretPayload,

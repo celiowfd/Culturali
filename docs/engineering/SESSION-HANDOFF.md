@@ -8,23 +8,22 @@ F0 foi concluído e aprovado. O usuário optou por **continuar F1/P1-A** em vez 
 
 ## Estado imediato
 
-- Container `culturali-postgres` ativo, PostgreSQL 16.16, 3 migrations aplicadas.
+- Container `culturali-postgres` ativo, PostgreSQL 16.16, 3 migrations aplicadas (estado 28/11/2026; não revalidado 30/11–01/12).
 - `.env` local existe e está fora do Git; nenhuma credencial foi exibida.
-- BFF em `server/` executável com `cmd /c npm run dev:api`.
-- Firebase Auth `NOT_CONFIGURED`: endpoints protegidos respondem `503`.
-- Acesso demonstrativo em `/login`: formulário, sessão em `sessionStorage`, token simbólico e guarda de UX em `/app`. **Não é autenticação real.**
-- Laboratório de UI em `/app/lab/dropdown-navigation` (demo isolada).
-- 60 testes aprovados, typecheck e build OK (01/12/2026).
-- BFF foi encerrado após a verificação; porta 3001 livre.
-- PostgreSQL não foi revalidado em 30/11–01/12 (Docker offline em 30/11/2026).
+- BFF em `server/` executável com `cmd /c npm run dev:api`. Firebase Auth `NOT_CONFIGURED`.
+- Acesso demonstrativo em `/login`: sessão `sessionStorage`, token simbólico, guarda UX `/app`. **Não é autenticação real.**
+- Chiquitinho: upload JPG/PNG/PDF (máx. 10MB), repositório temporário local IndexedDB (10 dias), exportação PDF demonstrativa com carimbo "Produzido por culturali.org" (sem ICP-Brasil/cripto). Auditoria local registra upload/export.
+- Admin master demo: `/app/admin/auditoria` e `/app/admin/cofre` protegidas por `RequireAdminMaster` (UX). Convenção `admin@culturali.org` / `admin-demo-2026`. Auditoria encadeada por hash; cofre AES-256-GCM + PBKDF2-SHA256, chave só em memória.
+- 100 testes aprovados, typecheck e build OK (01/12/2026). Browser E2E completo das novas telas admin não registrado nesta execução automatizada.
+- Hermes removido do frontend; `src/services/hermes` removido. Contratos Hermes não usados removidos de `contracts/ai-contracts.ts`.
 
 ## Primeiros passos na próxima sessão
 
-1. Ler `docs/engineering/EXECUTION-STATE.md` e `docs/engineering/f1/F1-01-fundacao-p1-a.md`.
-2. Confirmar o Human Gate 2 antes de qualquer dado real.
-3. Se aprovado: configurar Firebase fora do repositório e implementar atribuição interna de papéis.
-4. Antes de F2: implementar RLS/tenant e guardas de autorização no BFF para entidades de domínio.
-5. RLS e sessão real são pré-requisitos para substituir os arrays demonstrativos da SPA.
+1. Ler `docs/engineering/EXECUTION-STATE.md`, `docs/engineering/security/SEC-01-auditoria-cofre-demo.md` e `docs/engineering/ai-curation/AI-00-diagnostico.md`.
+2. Browser-verificar `/app/admin/auditoria`, `/app/admin/cofre`, login Admin master, upload/PDF do Chiquitinho em desktop/mobile.
+3. Confirmar Human Gate 2 antes de qualquer dado real.
+4. Se aprovado: configurar Firebase fora do repositório e implementar atribuição interna de papéis; mover auditoria sensível para BFF/Postgres.
+5. Antes de F2: implementar RLS/tenant e guardas de autorização no BFF para entidades de domínio.
 
 ## Não fazer sem autorização explícita
 

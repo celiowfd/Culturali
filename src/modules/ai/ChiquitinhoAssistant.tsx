@@ -13,6 +13,8 @@ import {
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { media } from '@/lib/media';
 import type { ChatMessage } from '@contracts/ai-contracts';
+import { useDemoAuth } from '@/app/demo-auth';
+import { AUDIT_ACTIONS, recordAudit } from '@/modules/security/audit';
 import { CHIQUITINHO_AGENT, DEMO_NOTICE, QUICK_SUGGESTIONS } from './agent';
 import { downloadAnalysisPdf } from './analysis-pdf';
 import { createDemoAnalysis, createDocumentDemoAnalysis, formatDemoMessage } from './demo';
@@ -47,6 +49,7 @@ interface PendingDocument {
 }
 
 export function ChiquitinhoAssistant({ open, onOpen, onClose }: ChiquitinhoAssistantProps) {
+  const { session } = useDemoAuth();
   const [messages, setMessages] = useState<ChatEntry[]>([]);
   const [input, setInput] = useState('');
   const [pending, setPending] = useState<PendingDocument[]>([]);
@@ -57,6 +60,10 @@ export function ChiquitinhoAssistant({ open, onOpen, onClose }: ChiquitinhoAssis
   const [pdfNotice, setPdfNotice] = useState<string | null>(null);
   const counter = useRef(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const auditActor = session
+    ? { name: session.user.name, email: session.user.email, role: session.user.role }
+    : { name: 'Visitante não identificado', email: 'anonimo@local', role: 'VISITANTE' as const };
 
   useEffect(() => {
     let cancelled = false;
@@ -124,6 +131,22 @@ export function ChiquitinhoAssistant({ open, onOpen, onClose }: ChiquitinhoAssis
         }
         const repository = await listTemporaryDocuments();
         setRepositoryCount(repository.length);
+        for (const item of pending) {
+          void recordAudit({
+            action: AUDIT_ACTIONS.DOCUMENT_UPLOAD,
+            actor: auditActor,
+            summary: `Documento anexado ao repositório temporário local: ${item.metadata.name}.`,
+            resource: '/app/atendimento/chiquitinho',
+            reason: 'Anexo de documento para análise demonstrativa no atendimento Chiquitinho.',
+            metadata: {
+              documentId: item.metadata.id,
+              kind: item.metadata.kind,
+              mime: item.metadata.mime,
+              sizeBytes: item.metadata.size,
+              expiresAt: item.metadata.expiresAt,
+            },
+          }).catch(() => undefined);
+        }
       }
     } catch {
       setUploadErrors([
@@ -181,6 +204,16 @@ export function ChiquitinhoAssistant({ open, onOpen, onClose }: ChiquitinhoAssis
         })),
       });
       setPdfNotice('PDF demonstrativo gerado com carimbo “Produzido por culturali.org”.');
+      void recordAudit({
+        action: AUDIT_ACTIONS.ANALYSIS_EXPORT,
+        actor: auditActor,
+        summary: 'PDF demonstrativo da análise do atendimento Chiquitinho exportado.',
+        resource: '/app/atendimento/chiquitinho',
+        metadata: {
+          messageCount: messages.length,
+          hasAttachments: messages.some((message) => (message.attachments?.length ?? 0) > 0),
+        },
+      }).catch(() => undefined);
     } catch {
       setPdfNotice('Não foi possível gerar o PDF neste navegador.');
     }
