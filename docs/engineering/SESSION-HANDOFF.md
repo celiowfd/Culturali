@@ -1,6 +1,6 @@
 ﻿# Continuidade de sessão — CULTURALI
 
-**Última atualização:** 05/12/2026
+**Última atualização:** 06/12/2026
 
 ## Para onde o trabalho foi
 
@@ -8,23 +8,25 @@ F0 foi concluído e aprovado. O usuário optou por **continuar F1/P1-A** em vez 
 
 ## Estado imediato
 
-- Container `culturali-postgres` ativo, PostgreSQL 16.16, 3 migrations aplicadas (estado 28/11/2026; não revalidado 30/11–05/12).
-- `.env` local existe e está fora do Git; nenhuma credencial foi exibida.
-- BFF em `server/` executável com `cmd /c npm run dev:api`. Firebase Auth `NOT_CONFIGURED`.
+- Docker **offline** na checagem 06/12/2026; PostgreSQL 16.16/migrations reportados em 28/11/2026, **não revalidados**.
+- `.env` local pode existir fora do Git; nenhuma credencial foi exibida. Firebase Auth **NOT_CONFIGURED**.
+- BFF em `server/` executável com `cmd /c npm run dev:api` (não verificado em 06/12/2026).
 - Acesso demonstrativo em `/login`: sessão `sessionStorage`, token simbólico, guarda UX `/app`. **Não é autenticação real.**
-- Chiquitinho: upload JPG/PNG/PDF (máx. 10MB), repositório temporário local IndexedDB (10 dias), exportação PDF demonstrativa com carimbo "Produzido por culturali.org" (sem ICP-Brasil/cripto). Auditoria local registra upload/export.
-- Admin master demo: `/app/admin/auditoria` e `/app/admin/cofre` protegidas por `RequireAdminMaster` (UX). Convenção `admin@culturali.org` / `admin-demo-2026`. Auditoria encadeada por hash; cofre AES-256-GCM + PBKDF2-SHA256, chave só em memória.
-- 100 testes aprovados, typecheck e build OK (01/12/2026). E2E browser desktop (05/12/2026): login Admin master, auditoria/cofre, upload PNG, análise, export PDF e integridade verificada — OK. **Mobile viewport e guarda não-admin pendentes de verificação manual.**
-- Hermes removido do frontend; `src/services/hermes` removido. Contratos Hermes não usados removidos de `contracts/ai-contracts.ts`.
-- ECC full instalado em `.claude/` (commit `d4b6e49`). Política recomendada: manter versionado para reprodutibilidade; revisar diffs de hooks/scripts.
-- Gate 2 readiness `SPECIFIED`: `docs/engineering/security/SEC-02-gate2-readiness.md`.
+- Chiquitinho: upload JPG/PNG/PDF (máx. 10MB), repositório temporário local IndexedDB (10 dias), PDF demonstrativo com carimbo "Produzido por culturali.org" (sem ICP-Brasil/cripto). Auditoria local registra upload/export.
+- Admin master demo: `/app/admin/auditoria` e `/app/admin/cofre` protegidas por `RequireAdminMaster` (UX). Convenção `admin@culturali.org` / `admin-demo-2026`.
+- Baseline revalidado 06/12/2026: **typecheck OK, 110/110 testes, 27 arquivos**.
+- E2E desktop 05/12/2026: login admin, auditoria/cofre, upload/análise/PDF/integridade OK. E2E desktop 06/12/2026: guarda não-admin bloqueou auditoria/cofre e registrou `ACCESS_DENIED`.
+- ECC full em `.claude/` (commit `d4b6e49`).
+- Gate 2 aprovado pelo usuário (06/12/2026, registro de conversa); config externa pendente. Docs G2-00 criados (`BASELINE`, `BLOCKERS`, `gate-2/WORKING-TREE-REVIEW`, `gate-2/GATE-2-STATUS`).
+- Esqueleto Firebase client in-repo (`src/services/auth/*`) + guia `docs/engineering/auth/firebase-setup.md`; SDK client `firebase` não instalado.
+- Prompt master salvo em `prompts/CULTURALI-MASTER-EXECUTION-v5.0.md`. **Há mudanças não commitadas.**
 
 ## Primeiros passos na próxima sessão
 
 1. Ler `docs/engineering/EXECUTION-STATE.md`, `docs/engineering/security/SEC-01-auditoria-cofre-demo.md` e `docs/engineering/security/SEC-02-gate2-readiness.md`.
 2. Validar manualmente mobile/responsivo e guarda não-admin (checklist já fornecido).
-3. Confirmar Human Gate 2 antes de qualquer dado real/configuração Firebase.
-4. Se aprovado: configurar Firebase fora do repositório e implementar auth real + RBAC no BFF; mover auditoria sensível para BFF/Postgres.
+3. Human Gate 2 aprovado (06/12/2026). Pendente: configurar Firebase fora do repositório (env seguro, sem segredos no git) e revalidar Docker/Postgres.
+4. Após config externa: implementar auth real + RBAC no BFF; mover auditoria sensível para BFF/Postgres.
 5. Antes de F2: implementar RLS/tenant e guardas de autorização no BFF para entidades de domínio (conforme SEC-02).
 
 ## Não fazer sem autorização explícita

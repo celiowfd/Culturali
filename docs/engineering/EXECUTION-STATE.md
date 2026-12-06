@@ -1,11 +1,11 @@
 ﻿# Estado da execução — CULTURALI
 
-**Atualizado em:** 05/12/2026 — **Branch:** `main` — **HEAD:** `d4b6e49` — **Commit de baseline:** pendente
+**Atualizado em:** 06/12/2026 — **Branch:** `main` — **HEAD:** `fd470b9` — **Commit de baseline:** pendente
 
 | Fase | Estado | Evidência | Próximo gate |
 |---|---|---|---|
 | F0 — diagnóstico | `CONCLUÍDO` / aprovado | `backlog-v1-f0-diagnostico.md` | — |
-| F1 — fundação P1-A | `IMPLEMENTADO LOCALMENTE`, `TESTADO` | `f1/F1-01-fundacao-p1-a.md` | Human Gate 2 |
+| F1 — fundação P1-A | `IMPLEMENTADO LOCALMENTE`, `TESTADO` | `f1/F1-01-fundacao-p1-a.md` | Gate 2 aprovado (06/12/2026); config externa pendente |
 | F2 — domínio cultural | `NÃO INICIADO` | — | após Gate 2 |
 | F3 — Guia público | `NÃO INICIADO` | — | após F2 |
 | F4 — Palco & Fomento real | `NÃO INICIADO` | — | após F2/F3 |
@@ -25,17 +25,23 @@
 - **D6 — acesso demonstrativo:** concluído em 01/12/2026 (formulário `/login`, sessão em `sessionStorage`, token simbólico e guarda de UX em `/app`). **Não é autenticação real.** Ver `auth/demo-session.md`.
 - **D7 — Chiquitinho atendimento demo:** upload JPG/PNG/PDF (máx. 10MB), repositório temporário local IndexedDB (retenção 10 dias, limpeza na abertura), exportação PDF demonstrativa com carimbo "Produzido por culturali.org" (sem ICP-Brasil/cripto). Auditoria local registra upload/export.
 - **D8 — Admin master demo:** rotas `/app/admin/auditoria` e `/app/admin/cofre`, perfil por convenção `admin@culturali.org`, guarda `RequireAdminMaster` (UX). Sem RBAC real. Ver `security/SEC-01-auditoria-cofre-demo.md`.
-- **D9 — Gate 2 readiness:** `SPECIFIED` em `security/SEC-02-gate2-readiness.md` (05/12/2026). Checklist técnico para auth real/BFF/RBAC/RLS/auditoria servidor; **sem implementação/configuração**.
+- **D9 — Gate 2 readiness:** `SPECIFIED` em `security/SEC-02-gate2-readiness.md` (atualizado 06/12/2026). Human Gate 2 aprovado pelo usuário (06/12/2026, registro de conversa); configuração externa/implementação **pendente** (Firebase/env/Docker-Postgres/RBAC/RLS/auditoria servidor).
+- **D10 — G2-00 baseline/docs:** baseline revalidado em 06/12/2026 (110/110, 27 files, typecheck OK). Criados `docs/engineering/BASELINE.md`, `docs/engineering/BLOCKERS.md`, `docs/engineering/gate-2/WORKING-TREE-REVIEW.md`, `docs/engineering/gate-2/GATE-2-STATUS.md`.
+- **D11 — Firebase client skeleton (in-repo, sem segredos):** `src/services/auth/*` + teste + `docs/engineering/auth/firebase-setup.md`; SDK Firebase client **não instalado**; estado `NOT_CONFIGURED/SDK_NOT_INSTALLED`. Prompt master salvo em `prompts/CULTURALI-MASTER-EXECUTION-v5.0.md`. **Mudanças não commitadas.**
 
 ## Verificações correntes
 
-- `npm run typecheck`: OK (01/12/2026)
-- `npm test -- --reporter=dot`: 100/100 (01/12/2026)
-- `npm run build`: OK (01/12/2026, warning de chunk >500kB pré-existente)
+- `npm run typecheck`: OK (06/12/2026, G2-00 baseline revalidado)
+- `npm test -- --reporter=dot`: **110/110 passed, 27 files** (06/12/2026, Vitest)
+- `npm run build`: OK (01/12/2026, warning de chunk >500kB pré-existente; não rerodado em 06/12/2026)
 - Acesso demonstrativo verificado em navegador: redirect, login, reload e logout (01/12/2026).
-- Admin master/cofre/auditoria/Chiquitinho: verificação browser E2E desktop em 05/12/2026 — login Admin master, `/app/admin/auditoria` e `/app/admin/cofre` carregaram, upload PNG anexado, análise enviada, PDF exportado (`analise-do-atendimento-chiquitinho-2026-12-05.pdf`, 4560 bytes), eventos `DOCUMENT_UPLOAD`/`ANALYSIS_EXPORT` visíveis na auditoria, “Integridade verificada”. **Mobile viewport e guarda não-admin não verificados por E2E automatizado.**
-- BFF local encerrado; porta 3001 livre (28/11/2026).
-- PostgreSQL local ativo em 28/11/2026; **não revalidado em 30/11–01/12** (Docker offline em 30/11/2026).
+- Admin master/cofre/auditoria/Chiquitinho: E2E desktop 05/12/2026 OK (login Admin master, auditoria/cofre, upload PNG, análise, PDF exportado, eventos `DOCUMENT_UPLOAD`/`ANALYSIS_EXPORT`, “Integridade verificada”).
+- Guarda não-admin: E2E desktop 06/12/2026 OK — `agente@culturali.demo` bloqueado em `/app/admin/auditoria` e `/app/admin/cofre`; 2 eventos `ACCESS_DENIED` registrados.
+- **Pendente:** mobile viewport real; inspeção visual interna do PDF.
+- Docker: **offline** na checagem 06/12/2026 (`dockerDesktopLinuxEngine` indisponível).
+- PostgreSQL: **não revalidado** (depende Docker).
+- Firebase: **NOT_CONFIGURED** (client/admin).
+- BFF local: não verificado em 06/12/2026.
 
 ## Fronteira
 

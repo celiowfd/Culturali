@@ -1,7 +1,7 @@
 ﻿# SEC-02 - Gate 2 Readiness (Auth real, BFF, RBAC/RLS, Auditoria servidor)
 
-**Status:** `SPECIFIED` (documento de prontidão). **NÃO IMPLEMENTADO / NÃO CONFIGURADO / BLOCKED por Human Gate 2.**  
-**Atualizado em:** 05/12/2026  
+**Status:** `SPECIFIED` (documento de prontidão). **Human Gate 2: aprovado pelo usuário em 06/12/2026 (registro de conversa).** Configuração externa/implementação ainda **NÃO CONFIGURADA / NÃO IMPLEMENTADA / BLOCKED** até evidência (Firebase/env/Docker-Postgres).  
+**Atualizado em:** 06/12/2026  
 **Escopo:** preparar a transição do demo local para arquitetura-alvo sem alegar produção.
 
 ## 1. Objetivo
@@ -18,7 +18,7 @@ Definir o checklist técnico e os critérios de evidência para sair do modo dem
 
 ## 3. Pré-requisitos (Human Gate 2 / fora do repo)
 
-- [ ] Aprovação humana para iniciar Gate 2.
+- [x] Aprovação humana para iniciar Gate 2 (usuário, 06/12/2026; registro de conversa).
 - [ ] Projeto Firebase criado/configurado fora do repo (Auth providers, domínios autorizados, usuários de teste controlados).
 - [ ] Variáveis de ambiente definidas em ambiente seguro (local/CI), nunca commitadas; `.env.example` atualizado sem segredos.
 - [ ] PostgreSQL/Docker revalidado com evidência atual (versão, migrations, seeds, conectividade).
