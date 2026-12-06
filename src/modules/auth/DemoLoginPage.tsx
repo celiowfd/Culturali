@@ -39,8 +39,8 @@ export function DemoLoginPage() {
     defaultValues: { email: '', password: '' },
   });
 
-  const submit = handleSubmit((values) => {
-    signIn(values.email);
+  const submit = handleSubmit(async (values) => {
+    await signIn(values.email);
     navigate(redirectTo, { replace: true });
   });
 
@@ -79,6 +79,11 @@ export function DemoLoginPage() {
                     <Info size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
                     <span className="break-all">token local: {session.token}</span>
                   </p>
+                  {session.auth?.fallbackUsed ? (
+                    <p className="text-[11px] text-amber-300/90">
+                      Modo BFF solicitado, mas indisponível/não configurado ({session.auth.bffStatus ?? 'sem status'}). Fallback explícito para demo local.
+                    </p>
+                  ) : null}
                 </div>
                 <div className="flex flex-wrap gap-sm">
                   <Link to={redirectTo} className="public-btn public-btn-gold">

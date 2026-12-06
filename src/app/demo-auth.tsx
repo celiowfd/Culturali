@@ -1,9 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+﻿import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
 import type { Role } from '@contracts/authorization-contracts';
 import { AUDIT_ACTIONS, recordAudit } from '@/modules/security/audit';
+import { AUTH_MODE, type AuthMode } from '@/services/api/config';
+import { resolveAuthMode, type AuthResolution } from '@/services/api/auth-adapter';
 
 const STORAGE_KEY = 'culturali.demo.session.v1';
 
@@ -30,11 +32,20 @@ export interface DemoSession {
     roleLabel: string;
   };
   issuedAt: string;
+  auth?: {
+    mode: AuthMode;
+    effectiveMode: 'demo' | 'bff';
+    fallbackUsed: boolean;
+    bffStatus?: string;
+    reason: string;
+  };
 }
 
 interface DemoAuthContextValue {
   session: DemoSession | null;
-  signIn: (email: string) => DemoSession;
+  authMode: AuthMode;
+  lastAuthResolution: AuthResolution | null;
+  signIn: (email: string) => Promise<DemoSession>;
   signOut: () => void;
 }
 
@@ -83,6 +94,16 @@ function normalizeSession(parsed: Partial<DemoSession> | null): DemoSession | nu
       roleLabel: roleLabel(role),
     },
     issuedAt: typeof parsed.issuedAt === 'string' ? parsed.issuedAt : new Date().toISOString(),
+    auth:
+      parsed.auth && typeof parsed.auth === 'object'
+        ? {
+            mode: parsed.auth.mode === 'bff' ? 'bff' : 'demo',
+            effectiveMode: parsed.auth.effectiveMode === 'bff' ? 'bff' : 'demo',
+            fallbackUsed: parsed.auth.fallbackUsed === true,
+            bffStatus: typeof parsed.auth.bffStatus === 'string' ? parsed.auth.bffStatus : undefined,
+            reason: typeof parsed.auth.reason === 'string' ? parsed.auth.reason : '',
+          }
+        : undefined,
   };
 }
 
@@ -122,21 +143,41 @@ function nameFromEmail(email: string) {
 
 export function DemoAuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<DemoSession | null>(readStoredSession);
+  const [lastAuthResolution, setLastAuthResolution] = useState<AuthResolution | null>(null);
 
-  const signIn = useCallback((email: string) => {
+  const signIn = useCallback(async (email: string) => {
+    const resolution = await resolveAuthMode();
+    setLastAuthResolution(resolution);
     const role = resolveDemoRole(email);
     const next: DemoSession = {
       token: createToken(),
       user: { name: nameFromEmail(email), email, role, roleLabel: roleLabel(role) },
       issuedAt: new Date().toISOString(),
+      auth: {
+        mode: resolution.mode,
+        effectiveMode: resolution.effectiveMode,
+        fallbackUsed: resolution.fallbackUsed,
+        bffStatus: resolution.bffStatus,
+        reason: resolution.reason,
+      },
     };
     setSession(next);
     persistSession(next);
     void recordAudit({
       action: AUDIT_ACTIONS.AUTH_LOGIN,
       actor: { name: next.user.name, email, role },
-      summary: `Sessão demonstrativa iniciada como ${roleLabel(role)}.`,
-      metadata: { role, tokenType: 'demo', storage: 'sessionStorage' },
+      summary: resolution.fallbackUsed
+        ? `Sessão demonstrativa iniciada como ${roleLabel(role)} (fallback: BFF indisponível/não configurado).`
+        : `Sessão demonstrativa iniciada como ${roleLabel(role)}.`,
+      metadata: {
+        role,
+        tokenType: 'demo',
+        storage: 'sessionStorage',
+        authMode: resolution.mode,
+        effectiveMode: resolution.effectiveMode,
+        fallbackUsed: resolution.fallbackUsed,
+        bffStatus: resolution.bffStatus ?? null,
+      },
     }).catch(() => undefined);
     return next;
   }, []);
@@ -159,7 +200,10 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
     }
   }, [session]);
 
-  const value = useMemo(() => ({ session, signIn, signOut }), [session, signIn, signOut]);
+  const value = useMemo(
+    () => ({ session, authMode: AUTH_MODE, lastAuthResolution, signIn, signOut }),
+    [session, lastAuthResolution, signIn, signOut],
+  );
 
   return <DemoAuthContext.Provider value={value}>{children}</DemoAuthContext.Provider>;
 }

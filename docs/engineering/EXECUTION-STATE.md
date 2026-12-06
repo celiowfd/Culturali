@@ -1,6 +1,6 @@
-# Estado da execução — CULTURALI
+﻿# Estado da execução — CULTURALI
 
-**Atualizado em:** 01/12/2026 · **Branch:** `main` · **HEAD:** `2f730b7` · **Commit de baseline:** pendente
+**Atualizado em:** 05/12/2026 — **Branch:** `main` — **HEAD:** `d4b6e49` — **Commit de baseline:** pendente
 
 | Fase | Estado | Evidência | Próximo gate |
 |---|---|---|---|
@@ -25,6 +25,7 @@
 - **D6 — acesso demonstrativo:** concluído em 01/12/2026 (formulário `/login`, sessão em `sessionStorage`, token simbólico e guarda de UX em `/app`). **Não é autenticação real.** Ver `auth/demo-session.md`.
 - **D7 — Chiquitinho atendimento demo:** upload JPG/PNG/PDF (máx. 10MB), repositório temporário local IndexedDB (retenção 10 dias, limpeza na abertura), exportação PDF demonstrativa com carimbo "Produzido por culturali.org" (sem ICP-Brasil/cripto). Auditoria local registra upload/export.
 - **D8 — Admin master demo:** rotas `/app/admin/auditoria` e `/app/admin/cofre`, perfil por convenção `admin@culturali.org`, guarda `RequireAdminMaster` (UX). Sem RBAC real. Ver `security/SEC-01-auditoria-cofre-demo.md`.
+- **D9 — Gate 2 readiness:** `SPECIFIED` em `security/SEC-02-gate2-readiness.md` (05/12/2026). Checklist técnico para auth real/BFF/RBAC/RLS/auditoria servidor; **sem implementação/configuração**.
 
 ## Verificações correntes
 
@@ -32,7 +33,7 @@
 - `npm test -- --reporter=dot`: 100/100 (01/12/2026)
 - `npm run build`: OK (01/12/2026, warning de chunk >500kB pré-existente)
 - Acesso demonstrativo verificado em navegador: redirect, login, reload e logout (01/12/2026).
-- Admin master/cofre/auditoria: rotas, guards e testes unitários/DOM presentes; **verificação browser E2E completa não registrada nesta execução automatizada**.
+- Admin master/cofre/auditoria/Chiquitinho: verificação browser E2E desktop em 05/12/2026 — login Admin master, `/app/admin/auditoria` e `/app/admin/cofre` carregaram, upload PNG anexado, análise enviada, PDF exportado (`analise-do-atendimento-chiquitinho-2026-12-05.pdf`, 4560 bytes), eventos `DOCUMENT_UPLOAD`/`ANALYSIS_EXPORT` visíveis na auditoria, “Integridade verificada”. **Mobile viewport e guarda não-admin não verificados por E2E automatizado.**
 - BFF local encerrado; porta 3001 livre (28/11/2026).
 - PostgreSQL local ativo em 28/11/2026; **não revalidado em 30/11–01/12** (Docker offline em 30/11/2026).
 
