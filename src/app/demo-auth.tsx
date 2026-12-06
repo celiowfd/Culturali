@@ -37,6 +37,7 @@ export interface DemoSession {
     effectiveMode: 'demo' | 'bff';
     fallbackUsed: boolean;
     bffStatus?: string;
+    firebaseStatus?: string;
     reason: string;
   };
 }
@@ -101,6 +102,9 @@ function normalizeSession(parsed: Partial<DemoSession> | null): DemoSession | nu
             effectiveMode: parsed.auth.effectiveMode === 'bff' ? 'bff' : 'demo',
             fallbackUsed: parsed.auth.fallbackUsed === true,
             bffStatus: typeof parsed.auth.bffStatus === 'string' ? parsed.auth.bffStatus : undefined,
+            firebaseStatus: typeof (parsed.auth as { firebaseStatus?: unknown }).firebaseStatus === 'string'
+              ? ((parsed.auth as { firebaseStatus?: string }).firebaseStatus)
+              : undefined,
             reason: typeof parsed.auth.reason === 'string' ? parsed.auth.reason : '',
           }
         : undefined,
@@ -158,6 +162,7 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
         effectiveMode: resolution.effectiveMode,
         fallbackUsed: resolution.fallbackUsed,
         bffStatus: resolution.bffStatus,
+        firebaseStatus: resolution.firebaseStatus,
         reason: resolution.reason,
       },
     };
@@ -177,6 +182,7 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
         effectiveMode: resolution.effectiveMode,
         fallbackUsed: resolution.fallbackUsed,
         bffStatus: resolution.bffStatus ?? null,
+        firebaseStatus: resolution.firebaseStatus ?? null,
       },
     }).catch(() => undefined);
     return next;
