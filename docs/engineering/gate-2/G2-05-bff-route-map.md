@@ -10,10 +10,13 @@
 | `/api/v1/auth/session-context` | POST | Bearer + Firebase verify | (identity bootstrap) | user interno | Cria/resolve identidade interna; papel default VISITANTE |
 | `/api/v1/me` | GET | Bearer + contexto interno | (self context) | usuario autenticado | 401 sem token, 403 sem identidade interna |
 | `/api/v1/taxonomies` | GET | Nao | `taxonomy:read` (implicito publico) | taxonomias | Leitura publica |
+| `/api/v1/taxonomies` | POST | Bearer + contexto interno | `taxonomy:write` | taxonomy (org context) | GESTOR/Admin/SuperAdmin; deny => 403 + audit `TAXONOMY_WRITE_DENIED` |
 | `/api/v1/territories` | GET | Nao | `territory:read` (implicito publico) | territorios | Nao expoe geometria |
+| `/api/v1/territories` | POST | Bearer + contexto interno | `territory:write` | territory (org context) | GESTOR/Admin/SuperAdmin; deny => 403 + audit `TERRITORY_WRITE_DENIED` |
 | `/api/v1/access-check` | POST | Bearer + contexto interno | dinamica (`action` no body) | `resource` no body | Gate de decisao; `decideAccess()` fail-closed |
 
 ## Gaps
-- Endpoints de escrita (taxonomy/territory/profile/application/curation/cms/audit) ainda nao expostos no BFF.
+- Endpoints de escrita adicionais (profile/application/curation/cms/audit) ainda nao expostos.
 - `access-check` nao deve ser usado pelo frontend como autoridade de seguranca; e util para debug/contrato.
 - Quando novos endpoints forem criados, cada um deve declarar acao, policy e teste negativo.
+- Escrita real em DB depende de G2-02/G2-04 (hoje validado com store mock em testes).

@@ -34,6 +34,9 @@
 ## Ultimo concluido (continuacao)
 - G2-06: draft RLS/tenant criado (SQL + checklist), NAO APLICADO. Requer G2-02/G2-04 antes de aplicar.
 
+## Ultimo concluido (continuacao)
+- BFF: endpoints POST /api/v1/taxonomies e /api/v1/territories com auth+RBAC+audit+validacao (store mock em testes; DB real depende G2-02/G2-04).
+
 ## Proxima acao segura
 1. Humano: Docker + Postgres + Firebase + env local seguro (G2-01 externo).
 2. Quando disponivel: G2-02 Postgres live (migrations/seeds/health) com evidencia.
@@ -42,5 +45,6 @@
 
 ## Regra
 No evidence = no claim. Nao commitar/push/deploy sem autorizacao explicita.
+
 
 

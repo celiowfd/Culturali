@@ -32,3 +32,5 @@ docker-compose.override.yml
 # Auditoria de segurança (ambiente isolado e rasterização de verificação)
 docs/security-audit/.venv/
 docs/security-audit/verificacao/
+# Firebase/Android local config
+google-services.json

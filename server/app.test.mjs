@@ -65,6 +65,12 @@ function makeStore() {
         geometry_json: includeGeometry ? { type: 'Point' } : null,
       }];
     },
+    async upsertTaxonomy(input) {
+      return { id: 'tax-new', ...input };
+    },
+    async upsertTerritory(input) {
+      return { id: 'ter-new', ...input };
+    },
     async appendAudit(event) {
       events.push(event);
     },
@@ -175,6 +181,48 @@ describe('BFF /api/v1', () => {
     expect(allowed.body.allowed).toBe(true);
   });
 
+  it('bloqueia escrita de taxonomia sem auth e sem permissao', async () => {
+    const noAuth = await post('/api/v1/taxonomies', undefined, { slug: 'x', name: 'X' });
+    expect(noAuth.status).toBe(401);
+
+    userOverride = { role: 'VISITANTE' };
+    const denied = await post('/api/v1/taxonomies', 'token-valido', { slug: 'x', name: 'X' });
+    expect(denied.status).toBe(403);
+    expect(events.some((e) => e.action === 'TAXONOMY_WRITE_DENIED')).toBe(true);
+  });
+
+  it('permite escrita de taxonomia para GESTOR da mesma org e registra auditoria', async () => {
+    userOverride = { role: 'GESTOR', organizationId: 'org-a' };
+    const res = await post('/api/v1/taxonomies', 'token-valido', { slug: 'linguagens', name: 'Linguagens', status: 'ACTIVE' });
+    expect(res.status).toBe(201);
+    expect(res.body.item.slug).toBe('linguagens');
+    const auditEvent = events.find((e) => e.action === 'TAXONOMY_UPSERT');
+    expect(auditEvent).toBeTruthy();
+    expect(auditEvent.actorRole).toBe('GESTOR');
+  });
+
+  it('bloqueia escrita de territorio para papel sem permissao', async () => {
+    userOverride = { role: 'CURADOR', organizationId: 'org-a' };
+    const res = await post('/api/v1/territories', 'token-valido', { name: 'Ouro Preto', uf: 'MG', ibgeCode: '3146107' });
+    expect(res.status).toBe(403);
+    expect(events.some((e) => e.action === 'TERRITORY_WRITE_DENIED')).toBe(true);
+  });
+
+  it('permite escrita de territorio para GESTOR da mesma org', async () => {
+    userOverride = { role: 'GESTOR', organizationId: 'org-a' };
+    const res = await post('/api/v1/territories', 'token-valido', { name: 'Ouro Preto', uf: 'MG', ibgeCode: '3146107' });
+    expect(res.status).toBe(201);
+    expect(res.body.item.name).toBe('Ouro Preto');
+    expect(events.some((e) => e.action === 'TERRITORY_UPSERT')).toBe(true);
+  });
+
+  it('valida payload de escrita', async () => {
+    userOverride = { role: 'GESTOR', organizationId: 'org-a' };
+    const badTax = await post('/api/v1/taxonomies', 'token-valido', { slug: '', name: '' });
+    expect(badTax.status).toBe(400);
+    const badTerr = await post('/api/v1/territories', 'token-valido', { name: 'X', uf: 'MINAS' });
+    expect(badTerr.status).toBe(400);
+  });
   it('rejeita action vazia', async () => {
     const result = await post('/api/v1/access-check', 'token-valido', { action: '' });
     expect(result.status).toBe(400);

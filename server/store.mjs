@@ -69,6 +69,41 @@ export function createPgStore(pool) {
       return result.rows;
     },
 
+    async upsertTaxonomy({ id = randomUUID(), slug, name, version = 1, status = 'DRAFT', source = 'manual' }) {
+      const result = await pool.query(
+        `INSERT INTO taxonomy (id, slug, name, version, status, source)
+         VALUES ($1,$2,$3,$4,$5,$6)
+         ON CONFLICT (slug) DO UPDATE
+           SET name = EXCLUDED.name,
+               version = EXCLUDED.version,
+               status = EXCLUDED.status,
+               source = EXCLUDED.source,
+               updated_at = now()
+         RETURNING id, slug, name, version, status, source, created_at, updated_at`,
+        [id, slug, name, version, status, source],
+      );
+      return result.rows[0];
+    },
+
+    async upsertTerritory({ id = randomUUID(), ibgeCode = null, name, uf = null, source = 'manual', verifiedAt = null, geometryJson = null, geometryPublic = false }) {
+      const result = await pool.query(
+        `INSERT INTO territory (id, ibge_code, name, uf, source, verified_at, geometry_json, geometry_public)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+         ON CONFLICT (id) DO UPDATE
+           SET ibge_code = EXCLUDED.ibge_code,
+               name = EXCLUDED.name,
+               uf = EXCLUDED.uf,
+               source = EXCLUDED.source,
+               verified_at = EXCLUDED.verified_at,
+               geometry_json = EXCLUDED.geometry_json,
+               geometry_public = EXCLUDED.geometry_public,
+               updated_at = now()
+         RETURNING id, ibge_code, name, uf, source, verified_at, geometry_public, created_at, updated_at`,
+        [id, ibgeCode, name, uf, source, verifiedAt, geometryJson, geometryPublic],
+      );
+      return result.rows[0];
+    },
+
     async appendAudit(event) {
       const toJson = (value) => (value == null ? null : JSON.stringify(value));
       await pool.query(

@@ -124,6 +124,91 @@ export function createApp({ store, auth, audit, authorize = decideAccess }) {
     }
   });
 
+  app.post('/api/v1/taxonomies', verifyBearer, loadContext, async (req, res, next) => {
+    try {
+      const body = req.body && typeof req.body === 'object' ? req.body : {};
+      const slug = typeof body.slug === 'string' ? body.slug.trim() : '';
+      const name = typeof body.name === 'string' ? body.name.trim() : '';
+      const status = typeof body.status === 'string' ? body.status.trim() : 'DRAFT';
+      if (!slug || !name) return problem(res, 400, 'INVALID_INPUT', 'slug e name sao obrigatorios.');
+      if (!['DRAFT', 'ACTIVE', 'ARCHIVED'].includes(status)) return problem(res, 400, 'INVALID_INPUT', 'status invalido.');
+
+      const resource = { organizationId: req.context.organizationId };
+      const decision = authorize({ context: req.context, action: 'taxonomy:write', resource });
+      if (!decision.allowed) {
+        await audit.record({
+          actorId: req.context.userId,
+          actorRole: req.context.role,
+          organizationId: req.context.organizationId ?? null,
+          action: 'TAXONOMY_WRITE_DENIED',
+          targetId: slug,
+          reason: decision.reason,
+          traceId: req.get('x-trace-id') ?? null,
+          redacted: true,
+        });
+        return problem(res, 403, 'FORBIDDEN', 'Sem permissao para alterar taxonomia.');
+      }
+
+      const item = await store.upsertTaxonomy({ slug, name, status, source: 'bff' });
+      await audit.record({
+        actorId: req.context.userId,
+        actorRole: req.context.role,
+        organizationId: req.context.organizationId ?? null,
+        action: 'TAXONOMY_UPSERT',
+        targetId: item.id ?? slug,
+        reason: 'Taxonomia criada/atualizada via BFF.',
+        traceId: req.get('x-trace-id') ?? null,
+        after: { slug, name, status },
+        redacted: false,
+      });
+      return res.status(201).json({ item });
+    } catch (error) {
+      return next(error);
+    }
+  });
+
+  app.post('/api/v1/territories', verifyBearer, loadContext, async (req, res, next) => {
+    try {
+      const body = req.body && typeof req.body === 'object' ? req.body : {};
+      const name = typeof body.name === 'string' ? body.name.trim() : '';
+      const uf = typeof body.uf === 'string' ? body.uf.trim().toUpperCase() : null;
+      const ibgeCode = typeof body.ibgeCode === 'string' ? body.ibgeCode.trim() : null;
+      if (!name) return problem(res, 400, 'INVALID_INPUT', 'name e obrigatorio.');
+      if (uf && !/^[A-Z]{2}$/.test(uf)) return problem(res, 400, 'INVALID_INPUT', 'uf invalida.');
+
+      const resource = { organizationId: req.context.organizationId };
+      const decision = authorize({ context: req.context, action: 'territory:write', resource });
+      if (!decision.allowed) {
+        await audit.record({
+          actorId: req.context.userId,
+          actorRole: req.context.role,
+          organizationId: req.context.organizationId ?? null,
+          action: 'TERRITORY_WRITE_DENIED',
+          targetId: ibgeCode ?? name,
+          reason: decision.reason,
+          traceId: req.get('x-trace-id') ?? null,
+          redacted: true,
+        });
+        return problem(res, 403, 'FORBIDDEN', 'Sem permissao para alterar territorio.');
+      }
+
+      const item = await store.upsertTerritory({ name, uf, ibgeCode, source: 'bff' });
+      await audit.record({
+        actorId: req.context.userId,
+        actorRole: req.context.role,
+        organizationId: req.context.organizationId ?? null,
+        action: 'TERRITORY_UPSERT',
+        targetId: item.id ?? name,
+        reason: 'Territorio criado/atualizado via BFF.',
+        traceId: req.get('x-trace-id') ?? null,
+        after: { name, uf, ibgeCode },
+        redacted: false,
+      });
+      return res.status(201).json({ item });
+    } catch (error) {
+      return next(error);
+    }
+  });
   app.post('/api/v1/access-check', verifyBearer, loadContext, async (req, res, next) => {
     try {
       const { action, resource } = req.body ?? {};

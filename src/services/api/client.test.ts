@@ -4,10 +4,12 @@ import { ApiClientError, apiRequest } from './client';
 describe('apiRequest', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
   });
 
   it('sends JSON and bearer token', async () => {
+    vi.stubEnv('VITE_API_BASE_URL', '');
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
@@ -15,7 +17,10 @@ describe('apiRequest', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    const result = await apiRequest<{ ok: boolean }>('/api/v1/me', {
+    // Reimporta para pegar env stubada no modulo de config.
+    vi.resetModules();
+    const { apiRequest: apiRequestFresh } = await import('./client');
+    const result = await apiRequestFresh<{ ok: boolean }>('/api/v1/me', {
       method: 'GET',
       token: 'token-123',
     });
