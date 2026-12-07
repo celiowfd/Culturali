@@ -16,7 +16,7 @@
 | G2-08 | Evidence Vault server-side | NOT STARTED | upload local demo existe | G2-04/G2-06 |
 | G2-09 | Secret Management | NOT STARTED | cofre local demo existe | G2-01 |
 | G2-10 | E2E automatizado | NOT STARTED | E2E manual parcial | G2-03/04 |
-| G2-11 | CI/quality gates | NOT STARTED | - | G2-00 |
+| G2-11 | CI/quality gates | PARTIAL (skeleton local) | .github/workflows/ci.yml (typecheck+test+build; sem deploy) | nao verificado no GitHub (sem push) |
 | G2-12 | Observabilidade | NOT STARTED | logs basicos | G2-04 |
 | G2-13 | Homologacao | NOT STARTED | - | gates anteriores |
 | G2-14 | Prontidao release | NOT STARTED | - | G2-13 |

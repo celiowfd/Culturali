@@ -25,6 +25,9 @@
 - BLK-007: CI/producao nao verificados.
 - BLK-008: mitigado em codigo, pendente validacao em ambiente real.
 
+## Ultimo concluido (continuacao)
+- G2-11: skeleton CI criado (.github/workflows/ci.yml, typecheck+test+build, sem deploy). Nao verificado no GitHub (sem push).
+
 ## Proxima acao segura
 1. Humano: Docker + Postgres + Firebase + env local seguro (G2-01 externo).
 2. Quando disponivel: G2-02 Postgres live (migrations/seeds/health) com evidencia.
