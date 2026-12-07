@@ -34,7 +34,7 @@ export interface DemoSession {
   issuedAt: string;
   auth?: {
     mode: AuthMode;
-    effectiveMode: 'demo' | 'bff';
+    effectiveMode: 'demo' | 'bff' | 'blocked';
     fallbackUsed: boolean;
     bffStatus?: string;
     firebaseStatus?: string;
@@ -99,7 +99,7 @@ function normalizeSession(parsed: Partial<DemoSession> | null): DemoSession | nu
       parsed.auth && typeof parsed.auth === 'object'
         ? {
             mode: parsed.auth.mode === 'bff' ? 'bff' : 'demo',
-            effectiveMode: parsed.auth.effectiveMode === 'bff' ? 'bff' : 'demo',
+            effectiveMode: parsed.auth.effectiveMode === 'bff' ? 'bff' : parsed.auth.effectiveMode === 'blocked' ? 'blocked' : 'demo',
             fallbackUsed: parsed.auth.fallbackUsed === true,
             bffStatus: typeof parsed.auth.bffStatus === 'string' ? parsed.auth.bffStatus : undefined,
             firebaseStatus: typeof (parsed.auth as { firebaseStatus?: unknown }).firebaseStatus === 'string'
@@ -152,6 +152,9 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(async (email: string) => {
     const resolution = await resolveAuthMode();
     setLastAuthResolution(resolution);
+    if (resolution.effectiveMode === 'blocked') {
+      throw new Error(resolution.reason || 'Acesso bloqueado: autenticacao real nao configurada para este ambiente.');
+    }
     const role = resolveDemoRole(email);
     const next: DemoSession = {
       token: createToken(),

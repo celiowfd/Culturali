@@ -1,4 +1,4 @@
-﻿# Continuidade de sessão — CULTURALI
+# Continuidade de sessão — CULTURALI
 
 **Última atualização:** 06/12/2026
 
@@ -19,7 +19,10 @@ F0 foi concluído e aprovado. O usuário optou por **continuar F1/P1-A** em vez 
 - ECC full em `.claude/` (commit `d4b6e49`).
 - Gate 2 aprovado pelo usuário (06/12/2026, registro de conversa); config externa pendente. Docs G2-00 criados (`BASELINE`, `BLOCKERS`, `gate-2/WORKING-TREE-REVIEW`, `gate-2/GATE-2-STATUS`).
 - Esqueleto Firebase client in-repo (`src/services/auth/*`) + guia `docs/engineering/auth/firebase-setup.md`; SDK client `firebase` não instalado.
-- Prompt master salvo em `prompts/CULTURALI-MASTER-EXECUTION-v5.0.md`. **Há mudanças não commitadas.**
+- Prompt master salvo em `prompts/CULTURALI-MASTER-EXECUTION-v5.0.md`.
+- Master v6.0 FINAL salvo em prompts/CULTURALI-MASTER-EXECUTION-v6.0.md e copiado para Obsidian 21 - Prompts Master/ (07/12/2026).
+- BLK-008 mitigado em codigo: VITE_APP_ENV + fail-closed em staging/production (esolveAuthMode retorna locked; login nao cria sessao demo). Testes: typecheck OK, 114/114.
+- - Obsidian Knowledge Bridge (OBS-00/01) preparado em dry-run: vault raiz `D:\CWFD\Obsidian\CFWD Obisidian`, alvo `CulturaLI` (vazio). Dry-run sync: 60 `.md` avaliados, 0 escritos. Dashboard/estrutura mínima criada em CulturaLI. Scripts/docs/ADR-0015/AGENTS.md criados. **Sem apply/junção/plugins.**
 
 ## Primeiros passos na próxima sessão
 

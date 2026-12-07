@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -28,6 +29,7 @@ export function DemoLoginPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const redirectTo = safeRedirect(searchParams.get('redirect'));
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const {
     register,
@@ -40,8 +42,14 @@ export function DemoLoginPage() {
   });
 
   const submit = handleSubmit(async (values) => {
-    await signIn(values.email);
-    navigate(redirectTo, { replace: true });
+    setAuthError(null);
+    try {
+      await signIn(values.email);
+      navigate(redirectTo, { replace: true });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Falha ao iniciar sessao.';
+      setAuthError(message);
+    }
   });
 
   return (
@@ -132,6 +140,9 @@ export function DemoLoginPage() {
                     />
                   </Field>
 
+                  {authError ? (
+                    <p role="alert" className="text-label-sm text-coral">{authError}</p>
+                  ) : null}
                   <div className="flex flex-wrap items-center gap-sm">
                     <button type="submit" className="public-btn public-btn-gold">
                       <LogIn size={15} aria-hidden="true" /> Entrar na demonstração

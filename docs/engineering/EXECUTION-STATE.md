@@ -1,4 +1,4 @@
-﻿# Estado da execução — CULTURALI
+# Estado da execução — CULTURALI
 
 **Atualizado em:** 06/12/2026 — **Branch:** `main` — **HEAD:** `fd470b9` — **Commit de baseline:** pendente
 
@@ -28,6 +28,10 @@
 - **D9 — Gate 2 readiness:** `SPECIFIED` em `security/SEC-02-gate2-readiness.md` (atualizado 06/12/2026). Human Gate 2 aprovado pelo usuário (06/12/2026, registro de conversa); configuração externa/implementação **pendente** (Firebase/env/Docker-Postgres/RBAC/RLS/auditoria servidor).
 - **D10 — G2-00 baseline/docs:** baseline revalidado em 06/12/2026 (110/110, 27 files, typecheck OK). Criados `docs/engineering/BASELINE.md`, `docs/engineering/BLOCKERS.md`, `docs/engineering/gate-2/WORKING-TREE-REVIEW.md`, `docs/engineering/gate-2/GATE-2-STATUS.md`.
 - **D11 — Firebase client skeleton (in-repo, sem segredos):** `src/services/auth/*` + teste + `docs/engineering/auth/firebase-setup.md`; SDK Firebase client **não instalado**; estado `NOT_CONFIGURED/SDK_NOT_INSTALLED`. Prompt master salvo em `prompts/CULTURALI-MASTER-EXECUTION-v5.0.md`. **Mudanças não commitadas.**
+- **D13 — Master v6.0 + BLK-008 fail-closed (07/12/2026):** Prompt v6.0 FINAL salvo em prompts/CULTURALI-MASTER-EXECUTION-v6.0.md e no Obsidian. BLK-008 mitigado em codigo: VITE_APP_ENV (local/development/demo/test/staging/production), fallback demo bloqueado em staging/production (fail-closed, sem sessao demo). .env.example atualizado. Validacao: 
+pm run typecheck OK; 
+pm test -- --reporter=dot **114/114 passed, 27 files** (07/12/2026). **Mudancas nao commitadas.**
+- **D12 — Obsidian Knowledge Bridge (OBS-00/01, dry-run):** vault raiz confirmado em `D:\CWFD\Obsidian\CFWD Obisidian` (`.obsidian` presente); subpasta alvo `CulturaLI` vazia na inspeção. Criados `AGENTS.md`, ADR-0015, docs `docs/integrations/obsidian/*`, scripts `scripts/knowledge/*`. Dry-run executado: 60 arquivos `.md` avaliados, 0 escritos no vault. Estrutura mínima + dashboard criados em CulturaLI (pasta estava vazia). **Sem sync apply, sem junção, sem plugins.**
 
 ## Verificações correntes
 
