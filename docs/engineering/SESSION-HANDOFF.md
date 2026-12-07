@@ -15,7 +15,7 @@
 
 ## Validacao (ultima, 07/12/2026)
 - `cmd /c npm run typecheck` — OK
-- `cmd /c npm test -- --reporter=dot` — **119/119 passed, 27 files**
+- `cmd /c npm test -- --reporter=dot` — **123/123 passed, 28 files**
 - `cmd /c npm run build` — OK (warning chunk >500kB, conhecido)
 
 ## Bloqueios externos (human action)
