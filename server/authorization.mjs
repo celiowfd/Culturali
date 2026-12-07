@@ -1,6 +1,6 @@
-// Política executável de RBAC + ABAC — F1 / ADR-0007.
-// Os papéis repetem contracts/authorization-contracts.ts. Qualquer divergência é erro de contrato.
-// Nenhuma decisão aqui publica conteúdo: publicação exige aprovação humana separada.
+﻿// Politica executavel de RBAC + ABAC - F1 / ADR-0007.
+// Os papeis repetem contracts/authorization-contracts.ts. Qualquer divergencia e erro de contrato.
+// Nenhuma decisao aqui publica conteudo: publicacao exige aprovacao humana separada.
 
 export const ROLES = Object.freeze([
   'VISITANTE',
@@ -68,7 +68,7 @@ export function decideAccess({ context, action, resource = {} }) {
       return context.role === 'EDITOR' ? allow('EDITOR') : deny('SEM_PERMISSAO');
 
     case 'cms:publish':
-      // EDITOR prepara; a aprovação é humana e separada (ADMIN). Aqui só se autoriza o pedido.
+      // EDITOR prepara; a aprovacao e humana e separada (ADMIN). Aqui so se autoriza o pedido.
       return context.role === 'EDITOR' || context.role === 'ADMIN'
         ? allow('SOLICITACAO_DE_PUBLICACAO')
         : deny('SEM_PERMISSAO');
