@@ -82,4 +82,26 @@ describe('resolveAuthMode', () => {
       bffStatus: 'NETWORK_ERROR',
     });
   });
+
+  it('blocks explicit demo mode in staging (fail-closed)', async () => {
+    vi.stubEnv('VITE_AUTH_MODE', 'demo');
+    vi.stubEnv('VITE_APP_ENV', 'staging');
+    const { resolveAuthMode } = await import('./auth-adapter');
+    await expect(resolveAuthMode()).resolves.toMatchObject({
+      mode: 'demo',
+      effectiveMode: 'blocked',
+      fallbackUsed: false,
+    });
+  });
+
+  it('blocks explicit demo mode in production (fail-closed)', async () => {
+    vi.stubEnv('VITE_AUTH_MODE', 'demo');
+    vi.stubEnv('VITE_APP_ENV', 'production');
+    const { resolveAuthMode } = await import('./auth-adapter');
+    await expect(resolveAuthMode()).resolves.toMatchObject({
+      mode: 'demo',
+      effectiveMode: 'blocked',
+      fallbackUsed: false,
+    });
+  });
 });

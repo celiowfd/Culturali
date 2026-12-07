@@ -4,7 +4,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import { ShieldAlert } from 'lucide-react';
 import type { Role } from '@contracts/authorization-contracts';
 import { AUDIT_ACTIONS, recordAudit } from '@/modules/security/audit';
-import { AUTH_MODE, type AuthMode } from '@/services/api/config';
+import { AUTH_MODE, STRICT_AUTH_ENV, type AuthMode } from '@/services/api/config';
 import { resolveAuthMode, type AuthResolution } from '@/services/api/auth-adapter';
 
 const STORAGE_KEY = 'culturali.demo.session.v1';
@@ -116,7 +116,18 @@ function readStoredSession(): DemoSession | null {
   try {
     const raw = window.sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    return normalizeSession(JSON.parse(raw) as Partial<DemoSession>);
+    const session = normalizeSession(JSON.parse(raw) as Partial<DemoSession>);
+    if (!session) return null;
+    // Fail-closed: sessao demo/fallback nao e aceita em staging/producao.
+    if (STRICT_AUTH_ENV) {
+      const effective = session.auth?.effectiveMode;
+      const isDemoLike = effective !== 'bff' || session.auth?.fallbackUsed === true || session.auth?.mode === 'demo';
+      if (isDemoLike) {
+        window.sessionStorage.removeItem(STORAGE_KEY);
+        return null;
+      }
+    }
+    return session;
   } catch {
     return null;
   }

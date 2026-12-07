@@ -14,6 +14,14 @@ export interface AuthResolution {
 
 export async function resolveAuthMode(): Promise<AuthResolution> {
   if (AUTH_MODE !== 'bff') {
+    if (STRICT_AUTH_ENV) {
+      return {
+        mode: 'demo',
+        effectiveMode: 'blocked',
+        fallbackUsed: false,
+        reason: `Acesso bloqueado (fail-closed): AUTH_MODE=demo nao permitido em ${STRICT_AUTH_ENV ? 'ambiente estrito (staging/production)' : 'ambiente atual'}.`,
+      };
+    }
     return {
       mode: 'demo',
       effectiveMode: 'demo',
