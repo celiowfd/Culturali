@@ -32,7 +32,7 @@ export function App() {
   return (
     <DemoAuthProvider>
       <WorkspaceProvider>
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <BrowserRouter>
           <Routes>
             <Route path="/" element={<PublicShell />}>
               <Route index element={<PublicHomePage />} />

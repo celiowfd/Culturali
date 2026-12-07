@@ -58,7 +58,6 @@ function renderAdminRoute(initialEntry: string, email: string) {
     <DemoAuthProvider>
       <MemoryRouter
         initialEntries={[initialEntry]}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
       >
         <Routes>
           <Route
