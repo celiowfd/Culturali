@@ -6,6 +6,8 @@ import type { Role } from '@contracts/authorization-contracts';
 import { AUDIT_ACTIONS, recordAudit } from '@/modules/security/audit';
 import { AUTH_MODE, STRICT_AUTH_ENV, type AuthMode } from '@/services/api/config';
 import { resolveAuthMode, type AuthResolution } from '@/services/api/auth-adapter';
+import { getSessionContext } from '@/services/api/bff';
+import { getFirebaseIdToken } from '@/services/auth/firebase-client';
 
 const STORAGE_KEY = 'culturali.demo.session.v1';
 
@@ -52,10 +54,25 @@ interface DemoAuthContextValue {
 
 const DemoAuthContext = createContext<DemoAuthContextValue | null>(null);
 
+/** Convenção exclusiva da demonstração. Sessões reais recebem o papel do BFF. */
 export function resolveDemoRole(email: string): Role {
-  const normalized = email.trim().toLowerCase();
-  const local = normalized.split('@')[0] ?? '';
-  return normalized === ADMIN_MASTER_DEMO_EMAIL || local === 'admin' ? 'SUPER_ADMIN' : 'AGENTE';
+  return email.trim().toLowerCase() === ADMIN_MASTER_DEMO_EMAIL ? 'SUPER_ADMIN' : 'AGENTE';
+}
+
+function isKnownRole(role: unknown): role is Role {
+  return KNOWN_ROLES.includes(role as Role);
+}
+
+/** Identidade e papel de uma sessão real: vêm do BFF, nunca do e-mail digitado. */
+async function loadBffUser(): Promise<DemoSession['user']> {
+  const { context, profile } = await getSessionContext(await getFirebaseIdToken());
+  if (!isKnownRole(context.role)) throw new Error('O servidor devolveu um papel desconhecido.');
+  return {
+    name: profile.displayName,
+    email: profile.email ?? '',
+    role: context.role,
+    roleLabel: roleLabel(context.role).replace(' (demo)', ''),
+  };
 }
 
 export function roleLabel(role: Role): string {
@@ -80,8 +97,8 @@ export function roleLabel(role: Role): string {
 function normalizeSession(parsed: Partial<DemoSession> | null): DemoSession | null {
   if (!parsed || typeof parsed.token !== 'string') return null;
   if (typeof parsed.user?.email !== 'string' || !parsed.user.email.trim()) return null;
-  const role = KNOWN_ROLES.includes(parsed.user.role as Role)
-    ? (parsed.user.role as Role)
+  const role = isKnownRole(parsed.user.role)
+    ? parsed.user.role
     : resolveDemoRole(parsed.user.email);
   return {
     token: parsed.token,
@@ -118,14 +135,11 @@ function readStoredSession(): DemoSession | null {
     if (!raw) return null;
     const session = normalizeSession(JSON.parse(raw) as Partial<DemoSession>);
     if (!session) return null;
-    // Fail-closed: sessao demo/fallback nao e aceita em staging/producao.
-    if (STRICT_AUTH_ENV) {
-      const effective = session.auth?.effectiveMode;
-      const isDemoLike = effective !== 'bff' || session.auth?.fallbackUsed === true || session.auth?.mode === 'demo';
-      if (isDemoLike) {
-        window.sessionStorage.removeItem(STORAGE_KEY);
-        return null;
-      }
+    // O sessionStorage é editável pelo usuário: só guarda sessões demo. Staging/produção não
+    // aceitam demo, e uma sessão real precisa ser obtida de novo no BFF após recarregar.
+    if (STRICT_AUTH_ENV || session.auth?.effectiveMode === 'bff') {
+      window.sessionStorage.removeItem(STORAGE_KEY);
+      return null;
     }
     return session;
   } catch {
@@ -136,18 +150,19 @@ function readStoredSession(): DemoSession | null {
 function persistSession(session: DemoSession | null) {
   if (typeof window === 'undefined') return;
   try {
-    if (session) window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    if (session && session.auth?.effectiveMode !== 'bff') window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
     else window.sessionStorage.removeItem(STORAGE_KEY);
   } catch {
     // sessionStorage indisponível: a sessão continua apenas em memória.
   }
 }
 
-function createToken() {
+/** Identificador local da sessão; não é o ID token e não autentica nada. */
+function createToken(prefix: 'demo' | 'session') {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return `demo_${crypto.randomUUID()}`;
+    return `${prefix}_${crypto.randomUUID()}`;
   }
-  return `demo_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+  return `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
 }
 
 function nameFromEmail(email: string) {
@@ -166,10 +181,16 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
     if (resolution.effectiveMode === 'blocked') {
       throw new Error(resolution.reason || 'Acesso bloqueado: autenticacao real nao configurada para este ambiente.');
     }
-    const role = resolveDemoRole(email);
+    const isReal = resolution.effectiveMode === 'bff';
+    const demoRole = resolveDemoRole(email);
+    const user = isReal
+      ? await loadBffUser()
+      : { name: nameFromEmail(email), email, role: demoRole, roleLabel: roleLabel(demoRole) };
+    const { role } = user;
+    const kind = isReal ? 'autenticada' : 'demonstrativa';
     const next: DemoSession = {
-      token: createToken(),
-      user: { name: nameFromEmail(email), email, role, roleLabel: roleLabel(role) },
+      token: createToken(isReal ? 'session' : 'demo'),
+      user,
       issuedAt: new Date().toISOString(),
       auth: {
         mode: resolution.mode,
@@ -184,14 +205,14 @@ export function DemoAuthProvider({ children }: { children: ReactNode }) {
     persistSession(next);
     void recordAudit({
       action: AUDIT_ACTIONS.AUTH_LOGIN,
-      actor: { name: next.user.name, email, role },
+      actor: { name: user.name, email: user.email, role },
       summary: resolution.fallbackUsed
-        ? `Sessão demonstrativa iniciada como ${roleLabel(role)} (fallback: BFF indisponível/não configurado).`
-        : `Sessão demonstrativa iniciada como ${roleLabel(role)}.`,
+        ? `Sessão demonstrativa iniciada como ${user.roleLabel} (fallback: BFF indisponível/não configurado).`
+        : `Sessão ${kind} iniciada como ${user.roleLabel}.`,
       metadata: {
         role,
-        tokenType: 'demo',
-        storage: 'sessionStorage',
+        tokenType: isReal ? 'bff' : 'demo',
+        storage: isReal ? 'memory' : 'sessionStorage',
         authMode: resolution.mode,
         effectiveMode: resolution.effectiveMode,
         fallbackUsed: resolution.fallbackUsed,

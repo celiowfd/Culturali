@@ -15,20 +15,46 @@ function toUser(row) {
   };
 }
 
+/** Cria o store sobre o pool. `transaction` entrega o mesmo contrato preso a uma única conexão. */
 export function createPgStore(pool) {
   return {
+    ...createQueries(pool),
+    async transaction(work) {
+      const client = await pool.connect();
+      let broken;
+      try {
+        await client.query('BEGIN');
+        const result = await work(createQueries(client));
+        await client.query('COMMIT');
+        return result;
+      } catch (error) {
+        try {
+          await client.query('ROLLBACK');
+        } catch (rollbackError) {
+          broken = rollbackError; // conexão em estado desconhecido não volta ao pool
+        }
+        throw error;
+      } finally {
+        client.release(broken);
+      }
+    },
+  };
+}
+
+function createQueries(db) {
+  return {
     async health() {
-      await pool.query('SELECT 1');
+      await db.query('SELECT 1');
       return true;
     },
 
     async findUserByFirebaseUid(firebaseUid) {
-      const result = await pool.query('SELECT * FROM app_user WHERE firebase_uid = $1', [firebaseUid]);
+      const result = await db.query('SELECT * FROM app_user WHERE firebase_uid = $1', [firebaseUid]);
       return toUser(result.rows[0]);
     },
 
     async upsertUser({ firebaseUid, displayName, email = null, role = 'VISITANTE' }) {
-      const result = await pool.query(
+      const result = await db.query(
         `INSERT INTO app_user (id, firebase_uid, display_name, email, role)
          VALUES ($1, $2, $3, $4, $5)
          ON CONFLICT (firebase_uid) DO UPDATE
@@ -42,7 +68,7 @@ export function createPgStore(pool) {
     },
 
     async listTaxonomies() {
-      const result = await pool.query(
+      const result = await db.query(
         `SELECT t.id, t.slug, t.name, t.version, t.status,
                 COALESCE(
                   json_agg(json_build_object('id', tt.id, 'slug', tt.slug, 'label', tt.label)
@@ -59,7 +85,7 @@ export function createPgStore(pool) {
     },
 
     async listTerritories({ includeGeometry = false } = {}) {
-      const result = await pool.query(
+      const result = await db.query(
         `SELECT id, name, uf, source, verified_at, geometry_public,
                 CASE WHEN $1 THEN geometry_json ELSE NULL END AS geometry_json
          FROM territory
@@ -69,44 +95,51 @@ export function createPgStore(pool) {
       return result.rows;
     },
 
-    async upsertTaxonomy({ id = randomUUID(), slug, name, version = 1, status = 'DRAFT', source = 'manual' }) {
-      const result = await pool.query(
-        `INSERT INTO taxonomy (id, slug, name, version, status, source)
+    /** Bloqueia a linha até o fim da transação: a autorização vale para o estado gravado. */
+    async findTaxonomyBySlugForUpdate(slug) {
+      const result = await db.query(
+        'SELECT id, slug, name, version, status, source, organization_id FROM taxonomy WHERE slug = $1 FOR UPDATE',
+        [slug],
+      );
+      return result.rows[0] ?? null;
+    },
+
+    // INSERT simples: se outra requisição criar o mesmo slug antes, o UNIQUE gera conflito
+    // em vez de sobrescrever um registro que não passou pela autorização.
+    async insertTaxonomy({ slug, name, status = 'DRAFT', source = 'manual', organizationId = null }) {
+      const result = await db.query(
+        `INSERT INTO taxonomy (id, slug, name, status, source, organization_id)
          VALUES ($1,$2,$3,$4,$5,$6)
-         ON CONFLICT (slug) DO UPDATE
-           SET name = EXCLUDED.name,
-               version = EXCLUDED.version,
-               status = EXCLUDED.status,
-               source = EXCLUDED.source,
-               updated_at = now()
-         RETURNING id, slug, name, version, status, source, created_at, updated_at`,
-        [id, slug, name, version, status, source],
+         RETURNING id, slug, name, version, status, source, organization_id, created_at, updated_at`,
+        [randomUUID(), slug, name, status, source, organizationId],
       );
       return result.rows[0];
     },
 
-    async upsertTerritory({ id = randomUUID(), ibgeCode = null, name, uf = null, source = 'manual', verifiedAt = null, geometryJson = null, geometryPublic = false }) {
-      const result = await pool.query(
-        `INSERT INTO territory (id, ibge_code, name, uf, source, verified_at, geometry_json, geometry_public)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
-         ON CONFLICT (id) DO UPDATE
-           SET ibge_code = EXCLUDED.ibge_code,
-               name = EXCLUDED.name,
-               uf = EXCLUDED.uf,
-               source = EXCLUDED.source,
-               verified_at = EXCLUDED.verified_at,
-               geometry_json = EXCLUDED.geometry_json,
-               geometry_public = EXCLUDED.geometry_public,
-               updated_at = now()
-         RETURNING id, ibge_code, name, uf, source, verified_at, geometry_public, created_at, updated_at`,
-        [id, ibgeCode, name, uf, source, verifiedAt, geometryJson, geometryPublic],
+    async updateTaxonomy({ id, name, status, source = 'manual' }) {
+      const result = await db.query(
+        `UPDATE taxonomy
+            SET name = $2, status = $3, source = $4, updated_at = now()
+          WHERE id = $1
+          RETURNING id, slug, name, version, status, source, organization_id, created_at, updated_at`,
+        [id, name, status, source],
+      );
+      return result.rows[0];
+    },
+
+    async insertTerritory({ ibgeCode = null, name, uf = null, source = 'manual', organizationId = null }) {
+      const result = await db.query(
+        `INSERT INTO territory (id, ibge_code, name, uf, source, organization_id)
+         VALUES ($1,$2,$3,$4,$5,$6)
+         RETURNING id, ibge_code, name, uf, source, organization_id, verified_at, geometry_public, created_at, updated_at`,
+        [randomUUID(), ibgeCode, name, uf, source, organizationId],
       );
       return result.rows[0];
     },
 
     async appendAudit(event) {
       const toJson = (value) => (value == null ? null : JSON.stringify(value));
-      await pool.query(
+      await db.query(
         `INSERT INTO audit_event
            (id, actor_id, actor_role, action, target_id, target_version, reason,
             occurred_at, redacted, organization_id, trace_id, before_json, after_json)

@@ -12,6 +12,8 @@ if (!process.env.DATABASE_URL) {
 }
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 10 });
+// Sem este handler, a queda de uma conexão ociosa (ex.: reinício do banco) derruba o processo.
+pool.on('error', (error) => console.error('[bff] conexão ociosa perdida:', error.message));
 const store = createPgStore(pool);
 const audit = createAudit(store);
 const auth = createFirebaseVerifier({

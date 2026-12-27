@@ -57,7 +57,8 @@ export function decideAccess({ context, action, resource = {} }) {
 
     case 'taxonomy:write':
     case 'territory:write':
-      return context.role === 'GESTOR' && (sameOrganization || !resource.organizationId)
+      // Recurso sem organizacao e global: gestor de organizacao nao pode altera-lo.
+      return context.role === 'GESTOR' && sameOrganization
         ? allow('GESTOR')
         : deny('SEM_PERMISSAO');
 

@@ -15,6 +15,11 @@ export interface BffContext {
   territoryId?: string;
 }
 
+export interface BffSession {
+  context: BffContext;
+  profile: { displayName: string; email: string | null };
+}
+
 export interface AccessDecision {
   allowed: boolean;
   reason: string;
@@ -25,7 +30,7 @@ export function getHealth() {
 }
 
 export function getSessionContext(token: string) {
-  return apiRequest<{ context: BffContext }>('/api/v1/auth/session-context', {
+  return apiRequest<BffSession>('/api/v1/auth/session-context', {
     method: 'POST',
     token,
   });

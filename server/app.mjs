@@ -4,6 +4,7 @@
 
 import express from 'express';
 import { decideAccess } from './authorization.mjs';
+import { parseBody, taxonomySchema, territorySchema } from './validation.mjs';
 
 const SECURITY_HEADERS = {
   'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
@@ -26,6 +27,17 @@ function toContext(user) {
     territoryId: user.territoryId ?? undefined,
   };
 }
+
+function actorEvent(req) {
+  return {
+    actorId: req.context.userId,
+    actorRole: req.context.role,
+    organizationId: req.context.organizationId ?? null,
+    traceId: req.get('x-trace-id') ?? null,
+  };
+}
+
+const UNIQUE_VIOLATION = '23505';
 
 export function createApp({ store, auth, audit, authorize = decideAccess }) {
   const app = express();
@@ -82,22 +94,28 @@ export function createApp({ store, auth, audit, authorize = decideAccess }) {
   app.post('/api/v1/auth/session-context', verifyBearer, async (req, res, next) => {
     try {
       // Papel interno padrão: o token nunca concede ADMIN, CURADOR ou EDITOR.
-      const user = await store.upsertUser({
-        firebaseUid: req.identity.uid,
-        displayName: req.identity.name || 'Agente Cultural',
-        email: req.identity.email,
-        role: 'VISITANTE',
+      const user = await store.transaction(async (tx) => {
+        const saved = await tx.upsertUser({
+          firebaseUid: req.identity.uid,
+          displayName: req.identity.name || 'Agente Cultural',
+          email: req.identity.email,
+          role: 'VISITANTE',
+        });
+        await audit.record({
+          actorId: saved.id,
+          actorRole: saved.role,
+          action: 'AUTH_SESSION_CONTEXT',
+          targetId: saved.id,
+          reason: 'Sessão derivada de token verificado; papel interno padrão VISITANTE.',
+          traceId: req.get('x-trace-id') ?? null,
+          redacted: true,
+        }, tx);
+        return saved;
       });
-      await audit.record({
-        actorId: user.id,
-        actorRole: user.role,
-        action: 'AUTH_SESSION_CONTEXT',
-        targetId: user.id,
-        reason: 'Sessão derivada de token verificado; papel interno padrão VISITANTE.',
-        traceId: req.get('x-trace-id') ?? null,
-        redacted: true,
+      return res.status(201).json({
+        context: toContext(user),
+        profile: { displayName: user.displayName, email: user.email ?? null },
       });
-      return res.status(201).json({ context: toContext(user) });
     } catch (error) {
       return next(error);
     }
@@ -124,44 +142,50 @@ export function createApp({ store, auth, audit, authorize = decideAccess }) {
     }
   });
 
+  // Mutação e auditoria compartilham a transação: sem trilha, nada é gravado.
   app.post('/api/v1/taxonomies', verifyBearer, loadContext, async (req, res, next) => {
     try {
-      const body = req.body && typeof req.body === 'object' ? req.body : {};
-      const slug = typeof body.slug === 'string' ? body.slug.trim() : '';
-      const name = typeof body.name === 'string' ? body.name.trim() : '';
-      const status = typeof body.status === 'string' ? body.status.trim() : 'DRAFT';
-      if (!slug || !name) return problem(res, 400, 'INVALID_INPUT', 'slug e name sao obrigatorios.');
-      if (!['DRAFT', 'ACTIVE', 'ARCHIVED'].includes(status)) return problem(res, 400, 'INVALID_INPUT', 'status invalido.');
+      const { data, message } = parseBody(taxonomySchema, req.body);
+      if (!data) return problem(res, 400, 'INVALID_INPUT', message);
 
-      const resource = { organizationId: req.context.organizationId };
-      const decision = authorize({ context: req.context, action: 'taxonomy:write', resource });
-      if (!decision.allowed) {
-        await audit.record({
-          actorId: req.context.userId,
-          actorRole: req.context.role,
-          organizationId: req.context.organizationId ?? null,
-          action: 'TAXONOMY_WRITE_DENIED',
-          targetId: slug,
-          reason: decision.reason,
-          traceId: req.get('x-trace-id') ?? null,
-          redacted: true,
+      const outcome = await store.transaction(async (tx) => {
+        const existing = await tx.findTaxonomyBySlugForUpdate(data.slug);
+        // A organização vem do registro gravado; só um registro novo assume a do ator.
+        const organizationId = existing ? existing.organization_id : req.context.organizationId ?? null;
+        const decision = authorize({
+          context: req.context,
+          action: 'taxonomy:write',
+          resource: { organizationId: organizationId ?? undefined },
         });
-        return problem(res, 403, 'FORBIDDEN', 'Sem permissao para alterar taxonomia.');
-      }
+        if (!decision.allowed) {
+          await audit.record({
+            ...actorEvent(req),
+            action: 'TAXONOMY_WRITE_DENIED',
+            targetId: data.slug,
+            reason: decision.reason,
+            redacted: true,
+          }, tx);
+          return { denied: true };
+        }
 
-      const item = await store.upsertTaxonomy({ slug, name, status, source: 'bff' });
-      await audit.record({
-        actorId: req.context.userId,
-        actorRole: req.context.role,
-        organizationId: req.context.organizationId ?? null,
-        action: 'TAXONOMY_UPSERT',
-        targetId: item.id ?? slug,
-        reason: 'Taxonomia criada/atualizada via BFF.',
-        traceId: req.get('x-trace-id') ?? null,
-        after: { slug, name, status },
-        redacted: false,
+        const values = { name: data.name, status: data.status ?? existing?.status ?? 'DRAFT', source: 'bff' };
+        const item = existing
+          ? await tx.updateTaxonomy({ id: existing.id, ...values })
+          : await tx.insertTaxonomy({ slug: data.slug, organizationId, ...values });
+        await audit.record({
+          ...actorEvent(req),
+          action: 'TAXONOMY_UPSERT',
+          targetId: item.id,
+          reason: existing ? 'Taxonomia atualizada via BFF.' : 'Taxonomia criada via BFF.',
+          before: existing ? { slug: existing.slug, name: existing.name, status: existing.status } : undefined,
+          after: { slug: item.slug, name: item.name, status: item.status },
+          redacted: false,
+        }, tx);
+        return { item, created: !existing };
       });
-      return res.status(201).json({ item });
+
+      if (outcome.denied) return problem(res, 403, 'FORBIDDEN', 'Sem permissão para alterar taxonomia.');
+      return res.status(outcome.created ? 201 : 200).json({ item: outcome.item });
     } catch (error) {
       return next(error);
     }
@@ -169,46 +193,46 @@ export function createApp({ store, auth, audit, authorize = decideAccess }) {
 
   app.post('/api/v1/territories', verifyBearer, loadContext, async (req, res, next) => {
     try {
-      const body = req.body && typeof req.body === 'object' ? req.body : {};
-      const name = typeof body.name === 'string' ? body.name.trim() : '';
-      const uf = typeof body.uf === 'string' ? body.uf.trim().toUpperCase() : null;
-      const ibgeCode = typeof body.ibgeCode === 'string' ? body.ibgeCode.trim() : null;
-      if (!name) return problem(res, 400, 'INVALID_INPUT', 'name e obrigatorio.');
-      if (uf && !/^[A-Z]{2}$/.test(uf)) return problem(res, 400, 'INVALID_INPUT', 'uf invalida.');
+      const { data, message } = parseBody(territorySchema, req.body);
+      if (!data) return problem(res, 400, 'INVALID_INPUT', message);
 
-      const resource = { organizationId: req.context.organizationId };
-      const decision = authorize({ context: req.context, action: 'territory:write', resource });
-      if (!decision.allowed) {
-        await audit.record({
-          actorId: req.context.userId,
-          actorRole: req.context.role,
-          organizationId: req.context.organizationId ?? null,
-          action: 'TERRITORY_WRITE_DENIED',
-          targetId: ibgeCode ?? name,
-          reason: decision.reason,
-          traceId: req.get('x-trace-id') ?? null,
-          redacted: true,
+      const organizationId = req.context.organizationId ?? null;
+      const outcome = await store.transaction(async (tx) => {
+        const decision = authorize({
+          context: req.context,
+          action: 'territory:write',
+          resource: { organizationId: organizationId ?? undefined },
         });
-        return problem(res, 403, 'FORBIDDEN', 'Sem permissao para alterar territorio.');
-      }
+        if (!decision.allowed) {
+          await audit.record({
+            ...actorEvent(req),
+            action: 'TERRITORY_WRITE_DENIED',
+            targetId: data.ibgeCode ?? data.name,
+            reason: decision.reason,
+            redacted: true,
+          }, tx);
+          return { denied: true };
+        }
 
-      const item = await store.upsertTerritory({ name, uf, ibgeCode, source: 'bff' });
-      await audit.record({
-        actorId: req.context.userId,
-        actorRole: req.context.role,
-        organizationId: req.context.organizationId ?? null,
-        action: 'TERRITORY_UPSERT',
-        targetId: item.id ?? name,
-        reason: 'Territorio criado/atualizado via BFF.',
-        traceId: req.get('x-trace-id') ?? null,
-        after: { name, uf, ibgeCode },
-        redacted: false,
+        const item = await tx.insertTerritory({ ...data, source: 'bff', organizationId });
+        await audit.record({
+          ...actorEvent(req),
+          action: 'TERRITORY_UPSERT',
+          targetId: item.id,
+          reason: 'Território criado via BFF.',
+          after: data,
+          redacted: false,
+        }, tx);
+        return { item };
       });
-      return res.status(201).json({ item });
+
+      if (outcome.denied) return problem(res, 403, 'FORBIDDEN', 'Sem permissão para alterar território.');
+      return res.status(201).json({ item: outcome.item });
     } catch (error) {
       return next(error);
     }
   });
+
   app.post('/api/v1/access-check', verifyBearer, loadContext, async (req, res, next) => {
     try {
       const { action, resource } = req.body ?? {};
@@ -238,6 +262,19 @@ export function createApp({ store, auth, audit, authorize = decideAccess }) {
   app.use((_req, res) => problem(res, 404, 'NOT_FOUND', 'Recurso não encontrado.'));
 
   app.use((error, _req, res, _next) => {
+    if (error.code === UNIQUE_VIOLATION) {
+      return problem(res, 409, 'CONFLICT', 'Já existe um registro com esses dados.');
+    }
+    if (error.type === 'entity.too.large') {
+      return problem(res, 413, 'PAYLOAD_TOO_LARGE', 'Corpo da requisição acima do limite permitido.');
+    }
+    if (error.type === 'entity.parse.failed') {
+      return problem(res, 400, 'INVALID_JSON', 'JSON inválido.');
+    }
+    // Demais erros do cliente detectados pelo Express (charset, encoding, URL malformada).
+    if (error.status >= 400 && error.status < 500) {
+      return problem(res, error.status, 'BAD_REQUEST', 'Requisição inválida.');
+    }
     console.error('[bff]', error.message);
     return problem(res, 500, 'INTERNAL_ERROR', 'Erro interno do servidor.');
   });

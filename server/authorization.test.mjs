@@ -54,6 +54,14 @@ describe('politica RBAC + ABAC executavel', () => {
     expect(decideAccess({ context: gestor, action: 'taxonomy:write', resource: { organizationId: 'org-b' } }).allowed).toBe(false);
   });
 
+  it('impede gestor de alterar registro global ou de escrever sem organizacao', () => {
+    const gestor = { ...base, role: 'GESTOR', organizationId: 'org-a' };
+    for (const action of ['taxonomy:write', 'territory:write']) {
+      expect(decideAccess({ context: gestor, action, resource: {} }).allowed).toBe(false);
+      expect(decideAccess({ context: { ...gestor, organizationId: undefined }, action, resource: {} }).allowed).toBe(false);
+    }
+  });
+
   it('nega acoes desconhecidas por padrao (fail-closed)', () => {
     const gestor = { ...base, role: 'GESTOR', organizationId: 'org-a' };
     expect(decideAccess({ context: gestor, action: 'unknown:action' }).allowed).toBe(false);

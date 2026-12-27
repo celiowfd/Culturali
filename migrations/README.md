@@ -1,10 +1,12 @@
 # Migrations versionadas
 
-Ordem canônica: `0001_cms_core.sql` → `0002_ai_curation.sql` → `0003_f1_foundation.sql`.
+Ordem canônica: `0001_cms_core.sql` → `0002_ai_curation.sql` → `0003_f1_foundation.sql` → `0004_organization_scope.sql`.
 
-**Estado real em 28/11/2026: APLICADAS no container local `culturali-postgres` (PostgreSQL 16.16).** Registro em `schema_migrations`; nenhuma migration foi alterada após aplicação.
+**Estado real em 28/11/2026: `0001` a `0003` APLICADAS no container local `culturali-postgres` (PostgreSQL 16.16).** Registro em `schema_migrations`; nenhuma migration foi alterada após aplicação.
 
 > Os cabeçalhos "ESTADO: NÃO APLICADO" dentro de `0001` e `0002` são históricos e foram preservados para não alterar o SHA-256 dos arquivos já aplicados. A fonte atual de estado é este arquivo e o registro em `schema_migrations`.
+
+> `0004` (26/12/2026) foi validada apenas em banco descartável; falta aplicá-la no container local. Ela falha, sem alterar nada, se houver territórios sem código IBGE repetidos (mesmo nome e UF).
 
 ## Como aplicar
 
@@ -36,5 +38,6 @@ cmd /c npm run seed
 
 - JSON de blocos é validado por `src/modules/cms/schemas.ts` antes da gravação; o banco não aceita HTML/JavaScript arbitrário por constraint — isso é responsabilidade do renderer (CMS-03).
 - `ai_message.demo` é `true` por padrão: nenhuma mensagem deve ser rotulada como saída de modelo sem execução verificada.
+- Testes de integração: defina `TEST_DATABASE_URL` com um usuário que possa criar bancos e roles e rode `npm test`. Sem a variável, eles são pulados; no CI, são obrigatórios.
 - Isolamento por `user_id`/`organization_id` é aplicado no BFF (ADR-0007/0014); RLS ainda não foi implementado.
 - Nenhuma credencial é versionada. `.env` está protegido por `.gitignore`.

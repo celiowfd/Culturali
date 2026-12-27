@@ -65,10 +65,16 @@ function makeStore() {
         geometry_json: includeGeometry ? { type: 'Point' } : null,
       }];
     },
-    async upsertTaxonomy(input) {
+    async transaction(work) {
+      return work(this);
+    },
+    async findTaxonomyBySlugForUpdate() {
+      return null;
+    },
+    async insertTaxonomy(input) {
       return { id: 'tax-new', ...input };
     },
-    async upsertTerritory(input) {
+    async insertTerritory(input) {
       return { id: 'ter-new', ...input };
     },
     async appendAudit(event) {

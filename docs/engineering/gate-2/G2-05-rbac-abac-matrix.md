@@ -20,7 +20,7 @@
 | `profile:read` | Deny | Owner/Org | Owner/Org | Owner/Org | Owner/Org | Allow | Allow | ownerId ou organizationId |
 | `profile:update` | Deny | Owner | Owner | Owner | Owner | Allow | Allow | ownerId |
 | `application:create/update` | Deny | Owner | Owner | Owner | Owner | Allow | Allow | ownerId |
-| `taxonomy:write` / `territory:write` | Deny | Deny | Org/sem recurso org | Deny | Deny | Allow | Allow | GESTOR + mesma org ou recurso sem org |
+| `taxonomy:write` / `territory:write` | Deny | Deny | Org | Deny | Deny | Allow | Allow | GESTOR + mesma org; registro sem org e global (so ADMIN/SUPER_ADMIN) |
 | `curation:decide` | Deny | Deny | Deny | Allow | Deny | Allow | Allow | papel |
 | `cms:edit` | Deny | Deny | Deny | Deny | Allow | Allow | Allow | papel |
 | `cms:publish` (solicitacao) | Deny | Deny | Deny | Deny | Allow | Allow | Allow | solicitacao != aprovacao humana |
@@ -33,7 +33,7 @@
 - Contexto de identidade real (Firebase token verificado -> usuario interno).
 - Tenant enforcement em DB/RLS (G2-06).
 - Auditoria server-side de decisoes de acesso negado (G2-07).
-- Testes de integracao com BFF + DB real.
+- Testes de integracao com token Firebase real (com DB real: `server/postgres.integration.test.mjs`).
 
 ## Evidencia
 - `server/authorization.mjs` (policy code)

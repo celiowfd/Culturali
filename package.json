@@ -4,6 +4,9 @@
   "private": true,
   "description": "CULTURALI — Palco & Fomento (aplicação especializada do ecossistema Culturali)",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
